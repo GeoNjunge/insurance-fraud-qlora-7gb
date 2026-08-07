@@ -29,14 +29,16 @@ jobs:
 
       - name: Run Script
         env:
-          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_2 }}
-          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_3 }}
-          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_4 }}
-          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_5 }}
+          PYTHONUNBUFFERED: "1"  # <--- Forces immediate log printing
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-        run: python generate_data.py
+        run: python -u generate_data.py  # <--- '-u' unbuffers output
 
       - name: Commit Updated Dataset
         run: |

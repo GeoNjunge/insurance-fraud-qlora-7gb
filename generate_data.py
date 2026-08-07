@@ -34,8 +34,7 @@ GEMINI_MODEL = "gemini-3.5-flash"
 
 TOTAL_RECORDS_WANTED = 2000
 
-print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).")
-
+print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).", flush=True)
 # ==========================================
 # 1. DATA POOLS & TEMPLATES
 # ==========================================
@@ -180,7 +179,7 @@ if os.path.exists("swahili_fraud_dataset1.json"):
         dataset = []
 
 start_idx = len(dataset)
-print(f"Starting pipeline. Existing records: {start_idx}. Target: {TOTAL_RECORDS_WANTED}")
+print(f"Starting pipeline. Existing records: {start_idx}. Target: {TOTAL_RECORDS_WANTED}", flush=True)
 
 for i in range(start_idx, TOTAL_RECORDS_WANTED):
     roll = random.random()
@@ -232,8 +231,8 @@ for i in range(start_idx, TOTAL_RECORDS_WANTED):
             "distribution": dist,
             "text": raw_text
         })
-        print(f"Row {i+1}/{TOTAL_RECORDS_WANTED} Complete | Provider: [{used_provider}]")
-        
+        print(f"Row {i+1}/{TOTAL_RECORDS_WANTED} Complete | Provider: [{used_provider}]", flush=True)
+
         # Save progress incrementally every 10 records
         if len(dataset) % 10 == 0:
             with open("swahili_fraud_dataset1.json", "w", encoding="utf-8") as data_file:
