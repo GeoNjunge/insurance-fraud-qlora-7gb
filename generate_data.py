@@ -27,15 +27,17 @@ def collect_env_keys(prefix):
 GROQ_KEYS = collect_env_keys("GROQ_API_KEY")
 GEMINI_KEYS = collect_env_keys("GEMINI_API_KEY")
 
+# Large models prioritized for instructional quality
 GROQ_MODELS = [
     "llama-3.3-70b-versatile",
-    "llama-3.1-8b-instant",
-    "mixtral-8x7b-32768",
-    "gemma2-9b-it"
+    "openai/gpt-oss-120b"
 ]
-GEMINI_MODEL = "gemini-2.5-flash"
+# Valid production Gemini string
+GEMINI_MODEL = "gemini-3.5-flash"
 
-TOTAL_RECORDS_WANTED = 200
+TOTAL_RECORDS_WANTED = 2000
+
+print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).")
 
 # ==========================================
 # 1. DATA POOLS & TEMPLATES
@@ -127,7 +129,7 @@ Kagua data hapo juu na utoe tathmini ya ulaghai.
 # 2. MULTI-ACCOUNT MULTI-MODEL DISPATCHER
 # ==========================================
 def generate_with_tiered_fallback(system_prompt, user_prompt):
-    # Tier 1: Try all Groq Accounts & Models
+    # Tier 1: Loop through Groq Accounts & Large Models
     for g_idx, g_key in enumerate(GROQ_KEYS):
         client = Groq(api_key=g_key)
         for model in GROQ_MODELS:
@@ -141,10 +143,15 @@ def generate_with_tiered_fallback(system_prompt, user_prompt):
                     temperature=0.85
                 )
                 return completion.choices[0].message.content, f"Groq Key #{g_idx+1} ({model})"
-            except Exception:
+            except Exception as e:
+                err_msg = str(e).lower()
+                # If rate limited, trigger a 10s cooldown to keep high-yield pace
+                if "429" in err_msg or "rate" in err_msg:
+                    print(f"⚠️ Groq Key #{g_idx+1} [{model}] 429 rate limit hit. Cooling down 10s...")
+                    time.sleep(10)
                 continue
 
-    # Tier 2: Try all Gemini Accounts
+    # Tier 2: Loop through Gemini Fallback Accounts
     for m_idx, m_key in enumerate(GEMINI_KEYS):
         try:
             client = genai.Client(api_key=m_key)
@@ -153,10 +160,14 @@ def generate_with_tiered_fallback(system_prompt, user_prompt):
                 contents=f"{system_prompt}\n\n{user_prompt}"
             )
             return response.text, f"Gemini Key #{m_idx+1} ({GEMINI_MODEL})"
-        except Exception:
+        except Exception as e:
+            err_msg = str(e).lower()
+            if "429" in err_msg or "rate" in err_msg:
+                print(f"⚠️ Gemini Key #{m_idx+1} 429 rate limit hit. Cooling down 10s...")
+                time.sleep(10)
             continue
 
-    raise Exception("All provided Groq and Gemini API keys are rate limited.")
+    raise Exception("All provided Groq and Gemini API keys/models hit quota limits.")
 
 # ==========================================
 # 3. EXECUTION LOOP
@@ -225,11 +236,18 @@ for i in range(start_idx, TOTAL_RECORDS_WANTED):
             "text": raw_text
         })
         print(f"Row {i+1}/{TOTAL_RECORDS_WANTED} Complete | Provider: [{used_provider}]")
+        
+        # Save progress incrementally every 10 records
+        if len(dataset) % 10 == 0:
+            with open("swahili_fraud_dataset1.json", "w", encoding="utf-8") as data_file:
+                json.dump(dataset, data_file, ensure_ascii=False, indent=2)
+                
         time.sleep(1.0)
     except Exception as e:
         print(f"Stop on row {i+1}: {e}")
         break
 
+# Final save
 with open("swahili_fraud_dataset1.json", "w", encoding="utf-8") as data_file:
     json.dump(dataset, data_file, ensure_ascii=False, indent=2)
 
