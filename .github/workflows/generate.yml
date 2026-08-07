@@ -8,6 +8,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    
+    # 1. LINK TO YOUR GITHUB ENVIRONMENT HERE
+    environment: prod  # <--- Change this to match your environment name exactly (e.g. prod)
+
+    permissions:
+      contents: write
+
     steps:
       - uses: actions/checkout@v4
 
