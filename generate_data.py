@@ -13,15 +13,12 @@ load_dotenv()
 # 0. DYNAMICALLY LOAD ALL KEYS FROM ENV
 # ==========================================
 def collect_env_keys(prefix):
-    """Collects keys named PREFIX_1, PREFIX_2, etc., from environment."""
+    """Collects all environment variables starting with prefix."""
     keys = []
-    idx = 1
-    while True:
-        key = os.getenv(f"{prefix}_{idx}")
-        if not key:
-            break
-        keys.append(key)
-        idx += 1
+    # Collect matching keys regardless of exact index gaps
+    for key, value in sorted(os.environ.items()):
+        if key.startswith(prefix) and value.strip():
+            keys.append(value.strip())
     return keys
 
 GROQ_KEYS = collect_env_keys("GROQ_API_KEY")
