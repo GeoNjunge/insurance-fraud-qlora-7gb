@@ -46,7 +46,7 @@ GROQ_MODELS = [
     "llama-3.3-70b-versatile",
     "openai/gpt-oss-120b"
 ]
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.6-flash"
 
 providers = []
 
