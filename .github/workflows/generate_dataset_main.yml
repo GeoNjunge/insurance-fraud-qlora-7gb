@@ -1,4 +1,4 @@
-name: Generate Dataset in Background
+name: Generate Dataset in Background Second File
 
 on:
   workflow_dispatch: # Allows manual trigger
