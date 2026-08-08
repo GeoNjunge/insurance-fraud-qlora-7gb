@@ -1,0 +1,50 @@
+name: Generate Dataset in Background Second File
+
+on:
+  workflow_dispatch: # Allows manual trigger
+  schedule:
+    - cron: '0 */2 * * *' # Runs every 2 hours
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    # 1. LINK TO YOUR GITHUB ENVIRONMENT HERE
+    environment: prod  # <--- Change this to match your environment name exactly (e.g. prod)
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install groq google-genai python-dotenv
+
+      - name: Run Data Generator
+        env:
+          GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+        run: python dataset_generator.py
+
+      # THIS STEP RUNS EVEN IF THE RUNNER IS CANCELED OR TIMES OUT
+      - name: Commit and Push Partial Progress
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add synthetic_claims_dataset.jsonl
+          git commit -m "chore: save checkpoint progress [skip ci]" || exit 0
+          git push
