@@ -2,6 +2,7 @@ import os
 import json
 import time
 import random
+import itertools
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
 from groq import Groq
@@ -9,13 +10,15 @@ from google import genai
 
 load_dotenv()
 
+OUTPUT_FILE = "swahili_fraud_dataset1.json"
+TOTAL_RECORDS_WANTED = 2000
+
 # ==========================================
-# 0. DYNAMICALLY LOAD ALL KEYS FROM ENV
+# 0. DYNAMICALLY LOAD KEYS & BUILD ROUND-ROBIN POOL
 # ==========================================
 def collect_env_keys(prefix):
-    """Collects all environment variables starting with prefix."""
+    """Collects all environment variables matching the given prefix."""
     keys = []
-    # Collect matching keys regardless of exact index gaps
     for key, value in sorted(os.environ.items()):
         if key.startswith(prefix) and value.strip():
             keys.append(value.strip())
@@ -24,17 +27,79 @@ def collect_env_keys(prefix):
 GROQ_KEYS = collect_env_keys("GROQ_API_KEY")
 GEMINI_KEYS = collect_env_keys("GEMINI_API_KEY")
 
-# Large models prioritized for instructional quality
 GROQ_MODELS = [
-    "llama-3.3-70b-versatile",
-    "openai/gpt-oss-120b"
+    "llama-3.3-70b-versatile",     # Standard high-capacity model
+    "openai/gpt-oss-120b"          # Heavy reasoning model
 ]
-# Valid production Gemini string
-GEMINI_MODEL = "gemini-3.5-flash"
+GEMINI_MODEL = "gemini-3.6-flash"  # Standard current production model
 
-TOTAL_RECORDS_WANTED = 2000
+providers = []
 
-print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).", flush=True)
+# Build Groq providers across all available keys and models
+for idx, key in enumerate(GROQ_KEYS, start=1):
+    client = Groq(api_key=key)
+    for model in GROQ_MODELS:
+        providers.append({
+            "type": "groq",
+            "name": f"Groq Key #{idx}",
+            "client": client,
+            "model": model
+        })
+
+# Build Gemini providers across all available keys
+for idx, key in enumerate(GEMINI_KEYS, start=1):
+    client = genai.Client(api_key=key)
+    providers.append({
+        "type": "gemini",
+        "name": f"Gemini Key #{idx}",
+        "client": client,
+        "model": GEMINI_MODEL
+    })
+
+if not providers:
+    raise ValueError("No API keys found in environment. Please set GROQ_API_KEY_* or GEMINI_API_KEY_* variables.")
+
+print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).")
+print(f"Total active provider/model combinations in pool: {len(providers)}", flush=True)
+
+# Infinite Round-Robin Iterator
+provider_pool = itertools.cycle(providers)
+
+def generate_with_round_robin(system_prompt, user_prompt):
+    """Cycles through the provider pool sequentially to balance load evenly across all keys."""
+    for _ in range(len(providers)):
+        p = next(provider_pool)
+        try:
+            if p["type"] == "groq":
+                completion = p["client"].chat.completions.create(
+                    model=p["model"],
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt}
+                    ],
+                    temperature=0.85
+                )
+                return completion.choices[0].message.content, f"{p['name']} ({p['model']})"
+
+            elif p["type"] == "gemini":
+                response = p["client"].models.generate_content(
+                    model=p["model"],
+                    contents=f"{system_prompt}\n\n{user_prompt}"
+                )
+                return response.text, f"{p['name']} ({p['model']})"
+
+        except Exception as e:
+            err_msg = str(e).lower()
+            if "429" in err_msg or "rate" in err_msg or "quota" in err_msg:
+                print(f"⚠️ {p['name']} [{p['model']}] 429 limit hit. Rotating to next key in pool...")
+                time.sleep(1)
+                continue
+            else:
+                print(f"⚠️ Error on {p['name']} [{p['model']}]: {e}. Rotating...")
+                continue
+
+    raise Exception("All providers in the pool hit rate limits or encountered errors.")
+
 # ==========================================
 # 1. DATA POOLS & TEMPLATES
 # ==========================================
@@ -122,66 +187,31 @@ Kagua data hapo juu na utoe tathmini ya ulaghai.
 - REASONING: [Write professional fraud auditor reasoning in Swahili. Do not copy previous phrases. {reasoning_instruction}]"""
 
 # ==========================================
-# 2. MULTI-ACCOUNT MULTI-MODEL DISPATCHER
+# 2. RESUMPTION & INCREMENTAL PERSISTENCE SETUP
 # ==========================================
-def generate_with_tiered_fallback(system_prompt, user_prompt):
-    # Tier 1: Loop through Groq Accounts & Large Models
-    for g_idx, g_key in enumerate(GROQ_KEYS):
-        client = Groq(api_key=g_key)
-        for model in GROQ_MODELS:
-            try:
-                completion = client.chat.completions.create(
-                    model=model,
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt}
-                    ],
-                    temperature=0.85
-                )
-                return completion.choices[0].message.content, f"Groq Key #{g_idx+1} ({model})"
-            except Exception as e:
-                err_msg = str(e).lower()
-                # If rate limited, trigger a 10s cooldown to keep high-yield pace
-                if "429" in err_msg or "rate" in err_msg:
-                    print(f"⚠️ Groq Key #{g_idx+1} [{model}] 429 rate limit hit. Cooling down 10s...")
-                    time.sleep(10)
-                continue
+dataset = []
+completed_ids = set()
 
-    # Tier 2: Loop through Gemini Fallback Accounts
-    for m_idx, m_key in enumerate(GEMINI_KEYS):
-        try:
-            client = genai.Client(api_key=m_key)
-            response = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=f"{system_prompt}\n\n{user_prompt}"
-            )
-            return response.text, f"Gemini Key #{m_idx+1} ({GEMINI_MODEL})"
-        except Exception as e:
-            err_msg = str(e).lower()
-            if "429" in err_msg or "rate" in err_msg:
-                print(f"⚠️ Gemini Key #{m_idx+1} 429 rate limit hit. Cooling down 10s...")
-                time.sleep(10)
-            continue
+if os.path.exists(OUTPUT_FILE):
+    try:
+        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
+            dataset = json.load(f)
+            completed_ids = {item["id"] for item in dataset if "id" in item}
+    except Exception as e:
+        print(f"Warning: Could not parse existing dataset file: {e}. Starting fresh.")
+        dataset = []
 
-    raise Exception("All provided Groq and Gemini API keys/models hit quota limits.")
+start_count = len(dataset)
+print(f"Resuming pipeline... Already generated {start_count}/{TOTAL_RECORDS_WANTED} records.", flush=True)
 
 # ==========================================
 # 3. EXECUTION LOOP
 # ==========================================
-dataset = []
+for i in range(TOTAL_RECORDS_WANTED):
+    record_id = f"synthetic_{i+1:04d}"
+    if record_id in completed_ids:
+        continue
 
-# Load existing data if appending in GitHub Actions
-if os.path.exists("swahili_fraud_dataset1.json"):
-    try:
-        with open("swahili_fraud_dataset1.json", "r", encoding="utf-8") as f:
-            dataset = json.load(f)
-    except Exception:
-        dataset = []
-
-start_idx = len(dataset)
-print(f"Starting pipeline. Existing records: {start_idx}. Target: {TOTAL_RECORDS_WANTED}", flush=True)
-
-for i in range(start_idx, TOTAL_RECORDS_WANTED):
     roll = random.random()
     if roll < 0.40:
         dist, risk_level = "PURE_LEGITIMATE", "Low"
@@ -194,7 +224,7 @@ for i in range(start_idx, TOTAL_RECORDS_WANTED):
     profile = random.choice(CLINICAL_PROFILES)
     facility = random.choice(HOSPITALS)
     file_size = random.randint(95, 1480)
-    
+
     c_date, m_date = compute_asymmetric_dates(dist)
     currency_str = mutate_currency_string(profile["pay"])
     f_ext = random.choice(FILE_EXTENSIONS)
@@ -225,26 +255,28 @@ for i in range(start_idx, TOTAL_RECORDS_WANTED):
     )
 
     try:
-        raw_text, used_provider = generate_with_tiered_fallback(SYSTEM_PROMPT, formatted_user_prompt)
-        dataset.append({
-            "id": f"synthetic_{i+1:04d}",
+        raw_text, used_provider = generate_with_round_robin(SYSTEM_PROMPT, formatted_user_prompt)
+        
+        new_record = {
+            "id": record_id,
             "distribution": dist,
             "text": raw_text
-        })
-        print(f"Row {i+1}/{TOTAL_RECORDS_WANTED} Complete | Provider: [{used_provider}]", flush=True)
+        }
+        
+        dataset.append(new_record)
+        completed_ids.add(record_id)
+        
+        # Immediate disk persistence
+        with open(OUTPUT_FILE, "w", encoding="utf-8") as data_file:
+            json.dump(dataset, data_file, ensure_ascii=False, indent=2)
 
-        # Save progress incrementally every 10 records
-        if len(dataset) % 10 == 0:
-            with open("swahili_fraud_dataset1.json", "w", encoding="utf-8") as data_file:
-                json.dump(dataset, data_file, ensure_ascii=False, indent=2)
-                
-        time.sleep(1.0)
+        print(f"Row {len(dataset)}/{TOTAL_RECORDS_WANTED} Complete | Provider: [{used_provider}]", flush=True)
+
+        # 1.5-second pause keeps key rotation smooth without hitting per-minute token buckets
+        time.sleep(1.5)
+
     except Exception as e:
-        print(f"Stop on row {i+1}: {e}")
+        print(f"Error on row {i+1}: {e}")
         break
 
-# Final save
-with open("swahili_fraud_dataset1.json", "w", encoding="utf-8") as data_file:
-    json.dump(dataset, data_file, ensure_ascii=False, indent=2)
-
-print(f"Saved {len(dataset)} items to 'swahili_fraud_dataset1.json'")
+print(f"Pipeline finished. Total saved items in '{OUTPUT_FILE}': {len(dataset)}")
