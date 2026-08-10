@@ -1,9 +1,9 @@
 name: Generate A synthetic dataset 1
 
 on:
-  # workflow_dispatch: # Allows manual trigger
-  schedule:
-    - cron: '0 */2 * * *' # Runs every 2 hours
+  workflow_dispatch: # Allows manual trigger
+  # schedule:
+  #   - cron: '0 */2 * * *' # Runs every 2 hours
 
 jobs:
   build:
