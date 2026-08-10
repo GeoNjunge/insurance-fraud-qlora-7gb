@@ -13,7 +13,7 @@ load_dotenv()
 
 OUTPUT_FILE = "swahili_fraud_dataset1.json"
 TEMP_FILE = "swahili_fraud_dataset1.json.tmp"
-TOTAL_RECORDS_WANTED = 400
+TOTAL_RECORDS_WANTED = 650
 
 # ==========================================
 # CANCELLATION & SIGNAL HANDLING
