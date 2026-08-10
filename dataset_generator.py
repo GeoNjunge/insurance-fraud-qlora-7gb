@@ -124,67 +124,96 @@ def generate_with_round_robin(system_prompt, user_prompt):
                 print(f"⚠️ Error on {p['name']} [{p['model']}]: {e}. Rotating...")
                 current_provider_idx += 1
                 attempts += 1
+                time.sleep(1)
                 continue
 
     raise Exception("All active providers in the pool failed or hit rate limits.")
 
 # ==========================================
-# 1. DATA POOLS & TEMPLATES
+# 1. DATA POOLS & TEMPLATES (DECOUPLED & DIVERSIFIED)
 # ==========================================
-NAMES = [
-    "Juma Kapuya", "Zuhura Juma", "Kwame Osei", "Chinedu Okafor", "Fatuma Mwangi",
-    "Emmanuel Kiprop", "Mwajuma Ali", "Baraka Mende", "Amina Diop", "Koffi Mensah"
-]
-HOSPITALS = [
-    "Aga Khan Hospital Kisumu", "Mombasa Medical Relief", "Kenyatta National Hospital",
-    "St. Mary's Mission Hospital", "Ladnan Hospital", "Nanyuki Cottage Hospital"
-]
-SAFE_SOFTWARE = [
+
+# Standardized Software Pool (Used across ALL labels to prevent leakage)
+ALL_SOFTWARE = [
     "HP LaserJet Flow MFP Scanner", "Fujitsu ScanSnap iX1600",
-    "Canon imageFORMULA Engine", "Epson WorkForce DS-530"
+    "Canon imageFORMULA Engine", "Epson WorkForce DS-530",
+    "iPhone 15 Pro iOS 17.4 Camera", "Android CamScanner App v6.5", 
+    "Microsoft Office Lens", "Adobe Photoshop 25.3", "PDF2Printer v1.2",
+    "Preview PDF Viewer"
 ]
-MOBILE_SOFTWARE = [
-    "iPhone 15 Pro iOS 17.4 Camera", "Android CamScanner App v6.5", "Microsoft Office Lens"
+
+FACILITIES = [
+    "Facility_Alpha (Level 5 Regional Referral)",
+    "Facility_Beta (Sub-County Hospital)",
+    "Facility_Gamma (Faith-Based Medical Center)",
+    "Facility_Delta (Private Medical Clinic)"
 ]
+
 FILE_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".heic"]
 
+# Diverse Clinical Profiles with Explicit Gender Requirements
 CLINICAL_PROFILES = [
+    # OBSTETRICS (Strictly Female)
     {
-        "diag": "Appendicitis Surgery", "pay": 180000,
-        "fraud_notes": "Write that patient only had mild stomach gas from eating bad food, given antacids, and discharged immediately. No surgery.",
-        "legit_notes": "Detail lower right quadrant abdominal pain, positive McBurney point, emergency open appendectomy performed, and postoperative care."
-    },
-    {
-        "diag": "Malaria IV Treatment & Lab Tests", "pay": 9500,
-        "fraud_notes": "Write that patient came in for a routine cosmetic checkup or basic skin scratch, no malaria signs present.",
-        "legit_notes": "State high fever, positive malaria pan-test, administered IV Artesunate, scheduled for medical follow-up."
-    },
-    {
-        "diag": "Emergency C-Section", "pay": 220000,
-        "fraud_notes": "Write that the patient came in for a minor finger laceration, stitched up, and discharged.",
+        "diag": "Emergency C-Section", "pay": 220000, "gender": "FEMALE",
+        "fraud_notes": "Patient came in for a minor finger laceration, stitched up, and discharged.",
         "legit_notes": "Indicate prolonged obstructed labor, fetal distress patterns, and urgent lower-segment Caesarean section."
     },
+    # SURGICAL / ACUTE (Any Gender)
     {
-        "diag": "Typhoid Fever Treatment", "pay": 45000,
-        "fraud_notes": "Patient had mild heat exhaustion from walking outside, given oral hydration salts and sent home immediately.",
-        "legit_notes": "Sustained high step-ladder fever, abdominal rose spots. Widal test positive. Administered intravenous Ceftriaxone."
+        "diag": "Appendicitis Surgery", "pay": 180000, "gender": "ANY",
+        "fraud_notes": "Patient only had mild stomach gas from eating bad food, given antacids, and discharged immediately. No surgery.",
+        "legit_notes": "Detail lower right quadrant abdominal pain, positive McBurney point, emergency open appendectomy performed, and postoperative care."
     },
+    # CHRONIC - HYPERTENSION & DIABETES (Phantom Refills / Overbilling)
     {
-        "diag": "Femur Fracture Cast & X-Ray", "pay": 85000,
+        "diag": "Type 2 Diabetes & Hypertension Monthly Refill", "pay": 38000, "gender": "ANY",
+        "fraud_notes": "Patient attended a single routine blood pressure check (120/80), received no medication, yet full 3-month insulin/amlodipine prescription was billed.",
+        "legit_notes": "Patient presents for routine refill. HbA1c 8.2%, BP 145/90. Refilled Metformin 1g BD, Amlodipine 10mg OD, and Insulin glargine for 30 days."
+    },
+    # DENTAL / OUTPATIENT (Inflated Billing)
+    {
+        "diag": "Molar Surgical Extraction & Root Canal", "pay": 65000, "gender": "ANY",
+        "fraud_notes": "Patient received basic scaling and polishing for plaque removal. No extraction or root canal performed.",
+        "legit_notes": "Severe localized pulpitis on tooth #36. Local anesthesia administered, dental root canal therapy performed, and temporary crown placed."
+    },
+    # TRAUMA / ORTHOPEDIC (Any Gender)
+    {
+        "diag": "Femur Fracture Cast & X-Ray", "pay": 85000, "gender": "ANY",
         "fraud_notes": "Patient had a superficial paper cut on their thumb, applied a basic adhesive bandage.",
-        "legit_notes": "Motorcycle accident, mid-shaft fracture of left femur bone. Confirmed via AP digital X-ray, stabilized using traction."
+        "legit_notes": "Motorcycle accident, mid-shaft fracture of left femur bone. Confirmed via AP digital X-ray, stabilized using traction and POP cast."
+    },
+    # RESPIRATORY / INFECTIOUS (Any Gender)
+    {
+        "diag": "Severe Bacterial Pneumonia Inpatient Care", "pay": 92000, "gender": "ANY",
+        "fraud_notes": "Patient presented with a mild allergic cough, prescribed oral cetirizine, and discharged after 10 minutes.",
+        "legit_notes": "Patient admitted with high fever, dyspnea, and bilateral crackles. Chest X-ray showed lobar consolidation. Oxygen therapy and IV Ceftriaxone initiated."
+    },
+    # TROPICAL / INFECTIOUS (Any Gender)
+    {
+        "diag": "Severe Malaria IV Treatment & Lab Tests", "pay": 18500, "gender": "ANY",
+        "fraud_notes": "Patient came in for a routine cosmetic skin scratch, no malaria signs present, negative RDT.",
+        "legit_notes": "High fever (39.2C), positive malaria RDT and thick blood smear. Administered IV Artesunate, followed up with AL oral therapy."
     }
 ]
 
 def compute_asymmetric_dates(distribution_type):
     base_date = datetime(2026, random.randint(1, 6), random.randint(1, 28))
     creation_str = base_date.strftime("%Y-%m-%d")
+    
     if distribution_type == "HARD_FRAUD":
-        mod_str = (base_date - timedelta(days=random.randint(4, 12))).strftime("%Y-%m-%d")
+        # Mix 1: Backdated modification
+        if random.choice([True, False]):
+            mod_str = (base_date - timedelta(days=random.randint(4, 12))).strftime("%Y-%m-%d")
+        else:
+            mod_str = creation_str # Fraud relies purely on clinical note conflict
     elif distribution_type == "MESSY_HONEST":
-        mod_str = (base_date + timedelta(days=random.randint(3, 7))).strftime("%Y-%m-%d")
+        # Honest scans saved/edited later
+        mod_str = (base_date + timedelta(days=random.randint(1, 10))).strftime("%Y-%m-%d")
     else:
-        mod_str = creation_str
+        # Legitimate can be same day or late scan
+        mod_str = creation_str if random.choice([True, False]) else (base_date + timedelta(days=random.randint(1, 3))).strftime("%Y-%m-%d")
+        
     return creation_str, mod_str
 
 def mutate_currency_string(amount):
@@ -201,12 +230,13 @@ USER_PROMPT_TEMPLATE = """Generate a dataset entry matching this structure exact
 - MODIFICATION_DATE: {mod_date}
 - AUTHOR_SOFTWARE: {software}
 [CLAIM_DATA]
-- PATIENT_NAME: {patient_name}
+- PATIENT_ID: {patient_id}
+- PATIENT_GENDER: {patient_gender}
 - CLAIMED_DIAGNOSIS: {diagnosis}
 - REQUESTED_PAYMENT: {payment}
 - FACILITY: {facility}
 [CLINIC_NOTES_SWAHILI]
-[Write a realistic medical clinic note in Swahili about patient {patient_name}.
+[Write a realistic medical clinic note in Swahili for a {patient_gender} patient.
 {notes_instruction}]
 [ANALYSIS_INSTRUCTION]
 Kagua data hapo juu na utoe tathmini ya ulaghai.
@@ -258,9 +288,16 @@ try:
         else:
             dist, risk_level = "MESSY_HONEST", "Low"
 
-        patient = random.choice(NAMES)
+        # Select clinical profile and determine gender
         profile = random.choice(CLINICAL_PROFILES)
-        facility = random.choice(HOSPITALS)
+        if profile["gender"] == "ANY":
+            gender = random.choice(["MALE", "FEMALE"])
+        else:
+            gender = profile["gender"]
+
+        patient_id = f"PATIENT_{random.randint(10000, 99999)}"
+        facility = random.choice(FACILITIES)
+        software = random.choice(ALL_SOFTWARE) # Random software decoupled from labels
         file_size = random.randint(95, 1480)
 
         c_date, m_date = compute_asymmetric_dates(dist)
@@ -269,27 +306,25 @@ try:
         f_name = f"{profile['diag'].lower().replace(' ', '_').replace('&_', '')}_{random.randint(1000,9999)}{f_ext}"
 
         if dist == "PURE_LEGITIMATE":
-            software = random.choice(SAFE_SOFTWARE)
-            notes_ins = f"Write a natural medical note in Swahili verifying that the patient was diagnosed and treated for {profile['diag']}."
+            notes_ins = f"Write a natural medical note in Swahili verifying treatment for {profile['diag']}. Ensure clinical language reflects a {gender} patient."
             reason_ins = "Explain that all digital file properties line up correctly, and the narrative confirms the claim."
         elif dist == "HARD_FRAUD":
-            software = "Adobe Photoshop 25.3"
-            if random.choice([True, False]):
-                notes_ins = f"Write a note matching {profile['legit_notes']}. The fraud will be exposed solely by the backdated modification date metadata."
-                reason_ins = "Point out that although the Swahili text aligns, the modification date precedes the creation date."
+            # Decide fraud mechanism: Timestamp anomaly OR Clinical Narrative mismatch
+            if c_date > m_date:
+                notes_ins = f"Write a note matching {profile['legit_notes']}. Ensure gender is {gender}."
+                reason_ins = "Point out that although the Swahili text aligns clinically, the file modification date precedes the creation date."
             else:
-                notes_ins = f"Write a text conflict note. {profile['fraud_notes']}"
-                reason_ins = f"Expose fraud by emphasizing the Swahili notes describe a minor issue, contradicting the claim."
-        else:
-            software = random.choice(MOBILE_SOFTWARE)
-            notes_ins = f"Write a messy Swahili medical note with minor typos verifying treatment. {profile['legit_notes']}. Mix in English terms."
-            reason_ins = "Explain that despite a late modification date from a mobile scan, the narrative confirms the legitimate treatment."
+                notes_ins = f"Write a text conflict note. {profile['fraud_notes']} Ensure gender is {gender}."
+                reason_ins = "Expose fraud by emphasizing the Swahili clinical notes describe a minor/unrelated procedure compared to the high claim amount."
+        else: # MESSY_HONEST
+            notes_ins = f"Write a messy Swahili medical note with minor typos verifying treatment. {profile['legit_notes']}. Mix in standard English medical terms."
+            reason_ins = "Explain that despite a delayed file modification date or mobile upload format, the clinical narrative fully confirms the legitimate treatment."
 
         formatted_user_prompt = USER_PROMPT_TEMPLATE.format(
             file_name=f_name, file_size=file_size, creation_date=c_date, mod_date=m_date,
-            software=software, patient_name=patient, diagnosis=profile["diag"],
-            payment=currency_str, facility=facility, notes_instruction=notes_ins,
-            risk_level=risk_level, reasoning_instruction=reason_ins
+            software=software, patient_id=patient_id, patient_gender=gender,
+            diagnosis=profile["diag"], payment=currency_str, facility=facility,
+            notes_instruction=notes_ins, risk_level=risk_level, reasoning_instruction=reason_ins
         )
 
         try:
@@ -304,7 +339,6 @@ try:
             dataset.append(new_record)
             completed_ids.add(record_id)
             
-            # Atomic save to prevent corrupted JSON if killed mid-write
             save_dataset_atomically(dataset)
 
             print(f"Row {len(dataset)}/{TOTAL_RECORDS_WANTED} Complete | Provider: [{used_provider}]", flush=True)
