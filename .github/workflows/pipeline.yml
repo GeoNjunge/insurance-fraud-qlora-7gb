@@ -1,0 +1,51 @@
+name: Audit and Enhance Synthetic Dataset
+
+on:
+  workflow_dispatch: # Allows manual trigger
+
+jobs:
+  audit-and-enhance:
+    runs-on: ubuntu-latest
+    
+    environment: prod
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install groq google-genai python-dotenv
+
+      - name: Run Data Auditor & Enhancer
+        env:
+          # GROQ_API_KEY_1: ${{ secrets.GROQ_API_KEY_1 }}
+          GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
+          GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
+          GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+          # GROQ_API_KEY_6: ${{ secrets.GROQ_API_KEY_6 }}
+          # GROQ_API_KEY_7: ${{ secrets.GROQ_API_KEY_7 }}
+          # GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          # GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          # GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          # GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+        run: python audit_and_enhance.py
+
+      # Guarantees state and dataset progress are saved even on cancellation or timeout
+      - name: Commit and Push Enhanced Dataset & State Log
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add swahili_fraud_dataset1_enhanced.json dataset_audit_state.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update audited dataset and state log" && git push)
