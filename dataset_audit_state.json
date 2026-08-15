@@ -1,14 +1,14 @@
 {
-  "total_processed": 1575,
+  "total_processed": 1597,
   "distribution_counts": {
-    "PURE_LEGITIMATE": 625,
-    "HARD_FRAUD": 596,
-    "MESSY_HONEST": 354
+    "PURE_LEGITIMATE": 631,
+    "HARD_FRAUD": 607,
+    "MESSY_HONEST": 359
   },
   "language_counts": {
-    "PURE_SWAHILI": 1058,
+    "PURE_SWAHILI": 1074,
     "PURE_ENGLISH": 1,
-    "CODE_SWITCHED_HYBRID": 516
+    "CODE_SWITCHED_HYBRID": 522
   },
   "recent_issues": [
     "Date anomaly in metadata",
@@ -792,7 +792,19 @@
     "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (finger wound)",
     "Gender mismatch: PATIENT_GENDER is FEMALE but clinical notes refer to male (Mwanaume)",
     "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE",
-    "Narrative mismatch: claimed diagnosis (Severe Bacterial Pneumonia) does not align with clinical notes describing mild cough and no severe pneumonia."
+    "Narrative mismatch: claimed diagnosis (Severe Bacterial Pneumonia) does not align with clinical notes describing mild cough and no severe pneumonia.",
+    "Narrative mismatch: claimed diagnosis (Severe Malaria IV Treatment & Lab Tests) does not align with clinical notes (scratch on the skin)",
+    "Gender mismatch: PATIENT_GENDER is MALE but clinical notes refer to MWANADEME which is FEMALE in Swahili",
+    "Narrative mismatch: claimed diagnosis (Appendicitis Surgery) does not align with clinical notes (no surgery performed)",
+    "Date anomaly: MODIFICATION_DATE (2026-04-10) precedes CREATION_DATE (2026-04-21)",
+    "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE",
+    "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE",
+    "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)",
+    "Date anomaly: MODIFICATION_DATE (2026-03-21) precedes CREATION_DATE (2026-03-26)",
+    "Narrative mismatch is not present as the claimed diagnosis (Appendicitis Surgery) aligns with clinical notes",
+    "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE",
+    "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)",
+    "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)"
   ],
   "audited_ids": [
     "synthetic_0144",
@@ -2369,6 +2381,28 @@
     "synthetic_1715",
     "synthetic_1716",
     "synthetic_1717",
-    "synthetic_1718"
+    "synthetic_1718",
+    "synthetic_1719",
+    "synthetic_1720",
+    "synthetic_1721",
+    "synthetic_1722",
+    "synthetic_1723",
+    "synthetic_1724",
+    "synthetic_1725",
+    "synthetic_1726",
+    "synthetic_1727",
+    "synthetic_1728",
+    "synthetic_1729",
+    "synthetic_1730",
+    "synthetic_1731",
+    "synthetic_1732",
+    "synthetic_1733",
+    "synthetic_1734",
+    "synthetic_1735",
+    "synthetic_1736",
+    "synthetic_1737",
+    "synthetic_1738",
+    "synthetic_1739",
+    "synthetic_1740"
   ]
 }

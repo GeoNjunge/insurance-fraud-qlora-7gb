@@ -18616,5 +18616,269 @@
       "issues": [],
       "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
     }
+  },
+  {
+    "id": "synthetic_1719",
+    "distribution": "HARD_FRAUD",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_LOGIC",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Narrative mismatch: claimed diagnosis (Severe Malaria IV Treatment & Lab Tests) does not align with clinical notes (scratch on the skin)",
+        "Gender mismatch: PATIENT_GENDER is MALE but clinical notes refer to MWANADEME which is FEMALE in Swahili"
+      ],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1720",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: appendicitis_surgery_6689.jpg\n- FILE_SIZE_KB: 991\n- CREATION_DATE: 2026-02-28\n- MODIFICATION_DATE: 2026-02-28\n- AUTHOR_SOFTWARE: Canon imageFORMULA Engine\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_84168\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Appendicitis Surgery\n- REQUESTED_PAYMENT: Ksh 180,000\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa mwanamme huyo aliletwa kwenye kituo chetu akiwa na dalili za maumivu ya tumboni. Baada ya kutathminiwa, tuligundua kuwa alikuwa na gesi ndogo tu ya tumbo kutokana na kula chakula kilichokuwa kibaya. Tummpa dawa za kuondoa uchokozi na kumwagiza kuendelea na dawa za kuwekea kwenye tumbo. Hakuhitaji operesheni yoyote na aliondoka kituoni mara moja.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Kwa kuchunguza taarifa za kimatibabu zilizopo, inaonekana kuwa kuna mgongano mkubwa kati ya ugonjwa uliodaiwa na matibabu yaliyotolewa. Gharama kubwa ya Ksh 180,000 imeombwa kwa ajili ya operesheni ya appendicitis, lakini noti za kimatibabu zinaonyesha kwamba mgonjwa alipata matibabu ya gesi ndogo ya tumbo na kuachishwa bila operesheni yoyote. Hili linapendekeza kuwa kuna uwezekano wa ulaghai, kwani gharama iliyodaiwa hailingani na matibabu yaliyotolewa.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Narrative mismatch: claimed diagnosis (Appendicitis Surgery) does not align with clinical notes (no surgery performed)"
+      ],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1721",
+    "distribution": "HARD_FRAUD",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_LOGIC",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Date anomaly: MODIFICATION_DATE (2026-04-10) precedes CREATION_DATE (2026-04-21)"
+      ],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1722",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_bacterial_pneumonia_inpatient_care_1505.heic\n- FILE_SIZE_KB: 1425\n- CREATION_DATE: 2026-03-18\n- MODIFICATION_DATE: 2026-03-21\n- AUTHOR_SOFTWARE: Adobe Photoshop 25.3\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_45195\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Bacterial Pneumonia Inpatient Care\n- REQUESTED_PAYMENT: Ksh 92,000\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa wa kike huyo aliletwa kwenye kituo chetu cha matibabu akiwa na dalili za homa kali na kukosa pumzi. Baada ya uchunguzi, alithibitishwa kuwa na ugonjwa wa kuumwa kali wa mapafu (pneumonia) unaosababishwa na vijidudu vya bakteria. Alipokea matibabu ya dawa za viuavijasumu na utunzaji wa kiungo katika kitanda cha wagonjwa. Mgonjwa alipata matibabu ipasavyo na aliondoka kituoni baada ya kupata matibabu kamili.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Sifa zote za kifaili za kidijitali zinaendana na taarifa iliyotolewa, na maelezo ya matibabu yanathibitisha madai. Hakuna dalili za ulaghai uliopatikana katika utaratibu wa kuchunguza. Muda wa kubadilisha faili pia unalingana na maelezo ya matibabu, na taarifa za mgonjwa zinaendana na dalili za ugonjwa wake. Kwa hivyo, hatua za haraka hazihitajiki katika kesi hii.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1723",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1724",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: type_2_diabetes_hypertension_monthly_refill_9886.heic\n- FILE_SIZE_KB: 290\n- CREATION_DATE: 2026-01-23\n- MODIFICATION_DATE: 2026-01-23\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_96914\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Type 2 Diabetes & Hypertension Monthly Refill\n- REQUESTED_PAYMENT: KES 38,000/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa wa kike huyo alipotembelea kituo chetu cha afya, alikuwa na dalili za kuwa na sukari ya aina ya 2 na shinikizo la damu. Baada ya majaribio na uchunguzi, tulipata kwamba mgonjwa alikuwa na viwango vya sukari ya damu vilivyopita kiasi na shinikizo la damu lililoongezeka. Tuliagiza matibabu ya kudumu kwa ajili ya kusaidia kuudhibiti na kudumisha viwango vyake. Mgonjwa huyo pia alipewa mwongozo wa lishe na mazoezi ya kimwili ili kudumisha afya yake.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Sifa zote za kifaili za kidijitali zinaendana kwa usahihi, na maelezo ya matibabu yanathibitisha kwamba matibabu yaliyotolewa yalihusiana na hali ya mgonjwa, na kuonyesha kwamba hakuna dalili za ulaghai. Pia, taarifa za mgonjwa zimeingizwa kwa mpangilio unaofaa, na mahitaji ya malipo yanalingana na matibabu yaliyotolewa.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1725",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: type_2_diabetes_hypertension_monthly_refill_6541.heic\n- FILE_SIZE_KB: 1025\n- CREATION_DATE: 2026-01-28\n- MODIFICATION_DATE: 2026-01-20\n- AUTHOR_SOFTWARE: HP LaserJet Flow MFP Scanner\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_85535\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Type 2 Diabetes & Hypertension Monthly Refill\n- REQUESTED_PAYMENT: Ksh 38,000\n- FACILITY: Facility_Delta (Private Medical Clinic)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa wa kike alikuja kwa ajili ya uongezi wa dawa za kawaida. Alipimwa HbA1c iliyoonyesha asilimia 8.2% na shinikizo la damu lilikuwa 145/90 mmHg. Dawa zilizotolewa ni Metformin 1g mara mbili kwa siku (BD), Amlodipine 10mg mara moja kwa siku (OD), pamoja na Insulin glargine ya siku 30. Alikumbushwa umuhimu wa kudumisha lishe sahihi, mazoezi ya mara kwa mara, na kufuatilia shinikizo la damu. Alipatiwa maagizo ya kurudi kwa uchunguzi wa mwezi ujao ili kutathmini udhibiti wa sukari na shinikizo la damu.\n\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Ingawa maandishi ya kliniki yalingana na hali ya mgonjwa, kuna dalili za udanganyifu katika metadata ya faili. Tarehe ya uhariri (2026-01-20) imepita kabla ya tarehe ya uundaji (2026-01-28), hali isiyo ya kawaida ambayo inaashiria uwezekano wa uhariri wa data baada ya kuunda faili. Mwitikio huu unaashiria hatari kubwa ya udanganyifu katika usajili wa madai.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE"
+      ],
+      "audited_by": "Gemini Key #1 (gemini-3.6-flash)"
+    }
+  },
+  {
+    "id": "synthetic_1726",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_1247.jpg\n- FILE_SIZE_KB: 558\n- CREATION_DATE: 2026-05-19\n- MODIFICATION_DATE: 2026-05-19\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_22678\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: KES 18,500/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa aliyekuja kwa majina ya Bi. Aida, alikuja kwa ajili ya kuchunguza jeraha dogo la ngozi, ambalo halikuwa na dalili zozote za malaria. Tumefanya majaribio ya RDT na yametoka hasi. Hakuna dalili za kuwa na homa ya malaria, na mgonjwa hakuwa na dalili zozote za kuathiriwa na ugonjwa huo. Walakini, tumepata ripoti ya kuomba malipo kwa matibabu ya malaria, jambo ambalo halilingani na hali ya mgonjwa.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Kuna uwezekano mkubwa wa kuwepo kwa ulaghai katika hali hii, kwani noti za kimatibabu zinazoonyesha matibabu ya jeraha la ngozi la kawaida hayalingani na kiasi kikubwa cha malipo yanayotakiwa, ambayo ni KES 18,500/=. Hii inapendekeza kuwa kuna uwezekano wa kuwepo kwa ajira ya fedha, na kwamba mgonjwa au watoa huduma za afya wanaweza kuwa wamepanga kupata fedha za kibinafsi kwa njia isiyo ya kimaadili.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Gemini Key #2 (gemini-3.6-flash)"
+    }
+  },
+  {
+    "id": "synthetic_1727",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1728",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_6912.jpeg\n- FILE_SIZE_KB: 1288\n- CREATION_DATE: 2026-01-07\n- MODIFICATION_DATE: 2025-12-27\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_51479\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: KES 18,500/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa ambaye ana umri wa miaka 25, wa kike, aliripoti kuwa ana homa kubwa na dalili zingine za malaria. Matokeo ya majaribio ya RDT na mbolea nyekundu ya damu yalithibitisha maambukizi ya malaria. Mgonjwa alipokea matibabu ya IV Artesunate, na kufuatia matibabu ya AL kwa njia ya mdomo. Hali ya mgonjwa ilikuwa mbaya, lakini alionekana kuboresha baada ya matibabu.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Ingawa taarifa za kimatibabu zimetolewa kwa usahiri na zinapatana na dalili za mgonjwa, ukinzani katika nyaraka ni wazi. Tarehe ya kurekebisha faili inatangulia tarehe ya kuunda, jambo ambalo linazua mashaka kuhusu uhalali wa nyaraka hizi. Hii inapendekeza kuwa nyaraka zinaweza kusiwe za kweli au kubadilishwa, na hivyo kusababisha hatari kubwa ya ulaghai.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE"
+      ],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1729",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1730",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_6807.pdf\n- FILE_SIZE_KB: 980\n- CREATION_DATE: 2026-06-16\n- MODIFICATION_DATE: 2026-06-16\n- AUTHOR_SOFTWARE: PDF2Printer v1.2\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_52629\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: 220,000 KES\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa wa kike alipatikana akiwa na jeraha la kidole kilichokatika kidogo, lakini baada ya matibabu ya haraka alipewa vidonda na kutolewa. Hakuna dalili za maumivu makubwa au matatizo mengine ya afya.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Kwa kuzingatia taarifa za kimatibabu zilizotolewa kwa Kiswahili, zinaonyesha kwamba mgonjwa alipata matibabu ya jeraha la kidole kilichokatika kidogo, jambo ambalo halizingatii gharama kubwa ya matibabu iliyotajwa katika maombi ya malipo. Hii inaonyesha kuwa kuna uwezekano wa ulaghai katika maombi haya.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)"
+      ],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1731",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1732",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_5641.jpeg\n- FILE_SIZE_KB: 1463\n- CREATION_DATE: 2026-04-09\n- MODIFICATION_DATE: 2026-04-16\n- AUTHOR_SOFTWARE: Adobe Photoshop 25.3\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_92785\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: KES 85,000/=\n- FACILITY: Facility_Delta (Private Medical Clinic)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa alikuja kwa ajali ya pikipiki, aliingia na dalili za kuumia na kuumiza mguu. Tumemfanya AP digital X-ray na tumegundua fracture ya mid-shaft ya mguu wa kushoto. Tumeamua kutumia traction na POP cast ili kumweka mguu sawa. Pia tumempa dawa ya maumivu. Katika uchunguzi wetu, tumepata kwamba mgonjwa ana Mid-shaft fracture of left femur, tumethibitisha hilo kwa njia ya X-ray. Tumeanza kutibu kwa ajili ya kumfanya apate afya nzuri tena. Baada ya siku chache, mgonjwa anapata kulipa kwa ajili ya matibabu yake.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Tumekagua kwa makini data iliyotolewa, na kuthibitisha kuwa matibabu yaliyotolewa yanapatikana. Ingawa tarehe ya kubadilisha faili ilikuwa baada ya siku chache, lakini taarifa za kimatibabu zimeonyesha uwazi wa matibabu yaliyotolewa kwa mgonjwa. Kwa hivyo, hatuna sababu za kudhani kuwa kuna ulaghai ulifanyika katika kesi hii.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1733",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_1615.jpg\n- FILE_SIZE_KB: 1269\n- CREATION_DATE: 2026-03-04\n- MODIFICATION_DATE: 2026-03-09\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_16094\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: KES 220,000/=\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES_SWAHILI]\nJina: Mary A. Mwangi  \nUmri: 28 miaka  \nHistoria ya ugonjwa: Mgonjwa alikuja akiwa katika maumivu makali ya tumbo baada ya masaa 16 ya kupiga mbegu. Palikuwa na **prolonged obstructed labor**; fundus ilishikilia juu ya pelvis na haikuweza kutembea. Alionekana na **fetal distress patterns** kwenye monitor: tachycardia ya fetus (>160 bpm) na decelerations za late.  \n\nUchunguzi: Palikuwa na **failed progress** baada ya 2 saa za kujaribu ventouse, na matokeo ya vaginal exam yalionyesha *shoulder dystocia* hatarishi.  \n\nUshughulikia: Tumeamua kufanya **urgent lower-segment Caesarean section**. Operesheni ilifanyika bila tatizo, mtoto alizaliwa na APGAR 7/10. Mama alirekupwa na antibiotics (cefazolin) na oxytocin infusion.  \n\nMatokeo ya baada ya upasuaji: Hemostasis imesimamiwa, suturing ya fascia ya uterine ilifanywa kwa **single-layer closure**. Post-op vitals stable, pain managed na paracetamol + ibuprofen.  \n\nPlan:  \n- Monitor vitals na uterine tone kila saa 2 kwa siku 2.  \n- Continue prophylactic antibiotics kwa siku 2 zaidi.  \n- Discharge baada ya 48hrs ikiwa hakuna maambukizo.  \n\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Hata ingawa tarehe ya mabadiliko ya faili inaonyesha ucheleweshaji wa siku tano baada ya tukio, na faili inaonekana imepakiwa kupitia programu ya Preview PDF Viewer, maelezo ya kliniki yameundwa kwa kina na yanahusisha dalili halisi za **obstructed labor**, **fetal distress**, na **emergency lower‑segment Caesarean**. Uwasilishaji wa huduma unaendana na viwango vya utambuzi na matibabu vinavyotakiwa katika hali hii, na hakuna ishara za ubunifu wa data au upungufu wa taarifa za tiba. Hivyo, hatimaye tunahesabu hatari ya ulaghai kuwa ndogo.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Gemini Key #1 (gemini-3.6-flash)"
+    }
+  },
+  {
+    "id": "synthetic_1734",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_7724.jpg\n- FILE_SIZE_KB: 173\n- CREATION_DATE: 2026-06-26\n- MODIFICATION_DATE: 2026-06-27\n- AUTHOR_SOFTWARE: HP LaserJet Flow MFP Scanner\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_46864\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: 85,000 shillings\n- FACILITY: Facility_Delta (Private Medical Clinic)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa mwenye umri wa miaka 35 aliletwa kliniki yetu akiwa na dalili za kuumia mguu na kuhisi maumivu makubwa. Baada ya uchunguzi, tuligundua kuwa ana fracture ya femur na tulimpa matibabu yanayofaa, ikijumuisha kutumia x-ray na kubana mguu wake. Mgonjwa anaendelea kwa matibabu na utunzaji wa mara kwa mara.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Sifa zote za faili za kidijitali zinaendana na habari iliyotolewa, na maelezo ya matibabu yanathibitisha madai yaliyofanywa. Ukaguzi wa faili ulionyesha kuwa hakuna dalili za uharibifu au ubadilishaji va data, na taarifa za mgonjwa zinaendana na matibabu yaliyotolewa. Kwa hiyo, hatuna sababu za kushukiwa kuwa kuna ulaghai uliofanyika.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Gemini Key #2 (gemini-3.6-flash)"
+    }
+  },
+  {
+    "id": "synthetic_1735",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_bacterial_pneumonia_inpatient_care_5790.pdf\n- FILE_SIZE_KB: 1126\n- CREATION_DATE: 2026-02-17\n- MODIFICATION_DATE: 2026-02-24\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_91668\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Bacterial Pneumonia Inpatient Care\n- REQUESTED_PAYMENT: KES 92,000/=\n- FACILITY: Facility_Delta (Private Medical Clinic)\n[CLINIC_NOTES_SWAHILI]\nPatienti: 27 yrs, mwanamke, alikuja na high fever (39.5°C), dyspnea, na bilateral crackles katika lungs. Physical exam: tachypnea, SpO2 88% on room air. Chest X-ray: lobar consolidation kwenye right lower lobe, mild pleural effusion. Lab: WBC 18,000 with neutrophilia, CRP 120 mg/L. Initiated O2 therapy via nasal cannula 4 L/min, IV Ceftriaxone 1g q12h, plus IV Paracetamol 1g q8h for fever. Monitor vitals q4h, chest physiotherapy. Plan: continue antibiotics 7 days, repeat CXR after 48h, consider escalation to ICU if SpO2 < 85% despite O2. Note: patient reported allergy to penicillin, no reaction to ceftriaxone observed. Discharge plan pending clinical improvement.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Ingawa faili ilirekebishwa baada ya wiki moja na ilitengenezwa kupitia simu ya Android, maelezo ya kliniki yanathibitisha dalili sahihi, vipimo vya maabara na radiology vinavyoendana na ugonjwa wa pneumonia bakteria. Matibabu ya O₂ therapy na Ceftriaxone yameorodheshwa kwa usahiri, na hakuna ishara za upendeleo wa kifedha au marekebisho yasiyofaa katika nyaraka. Hivyo, taarifa inaonekana halali na hatari ya ulaghai ni ndogo.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1736",
+    "distribution": "HARD_FRAUD",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_LOGIC",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Date anomaly: MODIFICATION_DATE (2026-03-21) precedes CREATION_DATE (2026-03-26)",
+        "Narrative mismatch is not present as the claimed diagnosis (Appendicitis Surgery) aligns with clinical notes"
+      ],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1737",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_8513.pdf\n- FILE_SIZE_KB: 652\n- CREATION_DATE: 2026-05-02\n- MODIFICATION_DATE: 2026-04-21\n- AUTHOR_SOFTWARE: Fujitsu ScanSnap iX1600\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_19970\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: 220,000 KES\n- FACILITY: Facility_Delta (Private Medical Clinic)\n[CLINIC_NOTES_SWAHILI]\nMarejea: Bibi 32 miaka, gravidity 2, para 1, mwenye historia ya kazi ya kujifungua ya kawaida. Alikuja kwa maumivu makali ya tumbo, kupoteza nguvu, na palpitation. Mchango wa mdomo unaonyesha uterine contractions zisizo na mpangilio, na mzunguko wa mabadiliko ya moyo wa fetusi unaonyesha tachycardia (>160 bpm) pamoja na decelerations za kawaida, ishara za msongo wa fetusi. Vaginal exam imegundua cervix imefungwa kwa 2 cm, dilatation 1 cm, presentasi ya mfupa imekwama. Mabadiliko ya CTG yanathibitisha fetal distress. Uamuzi: kufanya upasuaji wa haraka wa caesarean section ya segmenti ya chini (lower-segment) kutokana na obstetric emergency, obstruction ya kazi ya kujifungua, na hatari ya fetusi. Operasi imepangwa kwa haraka, timu imeandaliwa, na pacemaker ya anaesthesia imetayarishwa. \n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Uchakataji wa data unaonyesha kutokubaliana katika tarehe za faili; tarehe ya mabadiliko (2026-04-21) imezidi kabla ya tarehe ya uundaji (2026-05-02), hali ambayo haiwezekani kiutendaji. Hii inaashiria uwezekano mkubwa wa udanganyifo wa nyaraka au uhariri usio sahihi wa faili. Zaidi ya hayo, muundo wa malalamiko ya kisayansi unaendana na maelezo ya kliniki, lakini mchanganyiko wa tarehe unaashiria udanganyifo wa taarifa. Kwa hivyo, hatari ya ulaghai inawekwa juu.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [
+        "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE"
+      ],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1738",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_2885.heic\n- FILE_SIZE_KB: 669\n- CREATION_DATE: 2026-05-06\n- MODIFICATION_DATE: 2026-05-06\n- AUTHOR_SOFTWARE: Canon imageFORMULA Engine\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_97503\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: 220,000 shillings\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa aliyekuja kwa majeraha madogo ya kidole cha mkono, alipokea huduma ya kuchakata na kutolewa. Hakuna dalili za maumivu makubwa au matatizo zaidi yaliyoonekana wakati wa utambuzi. \n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Kwa kuchunguza kwa makini, inaonekana kuwa taarifa za kimatibabu zinapingana na madai yaliyotolewa. Mgonjwa alipokea matibabu ya jeraha la kidole cha mkono, ambalo ni tatizo dogo, lakini anadai malipo kubwa kwa ajili ya operesheni ya c-section ya dharura, ambayo ni ukinzani mkubwa. Hii inaonyesha kuwa kuna uwezekano wa ulaghai katika ufunguo huu.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)"
+      ],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1739",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_7571.pdf\n- FILE_SIZE_KB: 175\n- CREATION_DATE: 2026-03-15\n- MODIFICATION_DATE: 2026-03-15\n- AUTHOR_SOFTWARE: Microsoft Office Lens\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_94608\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: KES 18,500/=\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\n**Tarehe:** 14/03/2026  \n**Jina la Mgonjwa:** PATIENT_94608  \n**Jinsia:** Mwanaume, umri 34  \n**Historia ya Ugonjwa:** Mgonjwa alikuja na homa kali, kutapika, kizunguzungu, na dalili za shinikizo la damu ndogo. Alijaribu kutumia antimalarial za mdomo bila mafanikio.  \n\n**Uchunguzi wa Kimwili:**  \n- Shinikizo la damu: 90/60 mmHg  \n- Moyo: 112 bpm, ritmo wa kawaida  \n- Joto: 38.5°C  \n- Kifua: 22 rpm  \n- Uzito: 72 kg  \n\n**Maamuzi ya Maabara:**  \n- Smear ya damu (thick & thin): Parasite density > 100,000/µL (Plasmodium falciparum)  \n- CBC: Hemoglobini 9.2 g/dL, leukozi upesi, trombocytes normal  \n- LFT: AST/ALT ndani ya viwango vya kawaida  \n- Renal panel: Creatinine 0.9 mg/dL  \n\n**Ushauri wa Tiba:**  \n- Artesunate IV 2.4 mg/kg saa 0, 12, 24, kisha mabadiliko ya quinine IV 10 mg/kg saa 0, 8, 16, 24.  \n- Fluids IV (Ringer lactate) 2 L kwa siku ya kwanza, ikifuatwa na mantiki ya electrolytes.  \n- Paracetamol 1 g IV kwa fever kontroli.  \n- Transfusion ya damu iliyopendekezwa kwa anemia ya kiwango cha chini.  \n\n**Mpango wa Ufuatiliaji:**  \n- Smear ya damu kila 24 saa hadi parasite ifikie sifuri.  \n- Reassessment ya vitendo vya moyo, shinikizo la damu, na viwango vya kemikali za damu kila siku.  \n- Urejee kwa kliniki baada ya siku 3 kwa tathmini ya mwisho.  \n\n**Imedisha:** Mgonjwa alikubaliana na mpango wa matibabu, na timu ya afya ilimpa elimu kuhusu dalili za dharura.  \n\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Mfumo wa metadata unaonyesha kuwa faili lilitengenezwa na Microsoft Office Lens siku moja, tarehe za uundaji na mabadiliko zinaendana, na ukubwa wa faili unaendana na maudhui ya kipekee. Maelezo ya kliniki yamewekwa katika lugha ya Kiswahili, yameeleza kwa undani vipengele vya uchunguzi, matibabu za IV, na majaribio ya maabara, ambayo yanalingana kikamilifu na maelezo ya dai. Hakuna dalili za uhariri usio wa kawaida au taarifa zisizofanana; hivyo hatari ya udanganyifu inaonekana ndogo.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1740",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_9620.pdf\n- FILE_SIZE_KB: 793\n- CREATION_DATE: 2026-03-18\n- MODIFICATION_DATE: 2026-03-18\n- AUTHOR_SOFTWARE: Canon imageFORMULA Engine\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_93274\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: Ksh 220,000\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa aliyekuwa mwanamke alipata jeraha dogo kwa kidole cha mkono, tuliifanya upasuaji wa kujaribu kufungua jeraha hilo kwa vidonda, na baada ya hapo tulimpuza. Hakuna dalili za maumivu makubwa au magonjwa mengine yoyote.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Sababu ya msingi ya kuhisi hatari hii ni kwamba noti za kimatibabu zinazungumzia jeraha dogo la kidole cha mkono, ambalo halihitaji matibabu makubwa au gharama kubwa, lakini kiasi kinachohitajika kwa malipizo ni kubwa mno, Ksh 220,000, ambayo haipatani na matibabu yaliyotajwa. Hii inaonyesha kuwa kunaweza kuwa na ulaghai unaofanywa.\n",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)"
+      ],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
   }
 ]
