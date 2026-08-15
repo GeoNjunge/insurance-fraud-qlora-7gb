@@ -23,7 +23,7 @@ shutdown_requested = False
 def request_shutdown(signum, frame):
     global shutdown_requested
     sig_name = "SIGINT (Ctrl+C)" if signum == signal.SIGINT else "SIGTERM"
-    print(f"\n⚠️ {sig_name} received. Safely stopping audit after current record...")
+    print(f"\n⚠️ {sig_name} received. Safely stopping audit after current record...", flush=True)
     shutdown_requested = True
 
 signal.signal(signal.SIGINT, request_shutdown)
@@ -72,7 +72,7 @@ for idx, key in enumerate(GEMINI_KEYS, start=1):
 if not providers:
     raise ValueError("No valid API keys found in environment.")
 
-print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).")
+print(f"Loaded {len(GROQ_KEYS)} Groq key(s) and {len(GEMINI_KEYS)} Gemini key(s).", flush=True)
 current_provider_idx = 0
 
 def generate_with_round_robin(system_prompt, user_prompt):
@@ -179,7 +179,7 @@ def load_json_file(file_path, default):
             with open(file_path, "r", encoding="utf-8") as f:
                 return json.load(f)
         except Exception as e:
-            print(f"Warning: Could not read {file_path}: {e}")
+            print(f"Warning: Could not read {file_path}: {e}", flush=True)
     return default
 
 def save_atomic(data, target_file, temp_file):
@@ -202,8 +202,8 @@ state_log = load_json_file(STATE_FILE, {
 
 audited_ids_set = set(state_log.get("audited_ids", []))
 
-print(f"Loaded {len(raw_dataset)} raw records.")
-print(f"Already audited {len(audited_ids_set)} records. Resuming...")
+print(f"Loaded {len(raw_dataset)} raw records.", flush=True)
+print(f"Already audited {len(audited_ids_set)} records. Resuming...", flush=True)
 
 for idx, record in enumerate(raw_dataset, start=1):
     if shutdown_requested:
@@ -268,13 +268,13 @@ for idx, record in enumerate(raw_dataset, start=1):
         save_atomic(state_log, STATE_FILE, "state_log.tmp")
 
         action = audit_res.get("action_taken", "PASSED")
-        print(f"[{idx}/{len(raw_dataset)}] Record {rec_id} | Status: {action} | Lang: {lang} | Provider: {provider_info}")
+        print(f"[{idx}/{len(raw_dataset)}] Record {rec_id} | Status: {action} | Lang: {lang} | Provider: {provider_info}", flush=True)
 
         time.sleep(1.5)
 
     except Exception as e:
-        print(f"❌ Error auditing record {rec_id}: {e}")
+        print(f"❌ Error auditing record {rec_id}: {e}", flush=True)
         break
 
-print(f"\nAudit completed/paused. Total audited: {len(enhanced_dataset)} records.")
-print(f"State saved to '{STATE_FILE}'. Enhanced dataset saved to '{OUTPUT_FILE}'.")
+print(f"\nAudit completed/paused. Total audited: {len(enhanced_dataset)} records.", flush=True)
+print(f"State saved to '{STATE_FILE}'. Enhanced dataset saved to '{OUTPUT_FILE}'.", flush=True)
