@@ -11272,5 +11272,379 @@
       "issues": [],
       "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
     }
+  },
+  {
+    "id": "synthetic_1962",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_5949.pdf\n- FILE_SIZE_KB: 643\n- CREATION_DATE: 2026-01-24\n- MODIFICATION_DATE: 2026-01-25\n- AUTHOR_SOFTWARE: PDF2Printer v1.2\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_27710\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: KES 85,000/=\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nChief Complaint: The patient, a 34‑year‑old female, presented with acute pain, swelling, and inability to bear weight on the right lower extremity following a fall from a standing height two days prior.\n\nHistory of Present Illness: The injury was sustained when the patient slipped on a wet floor at home. She reports immediate pain localized to the mid‑thigh region, with visible bruising and limited range of motion. No prior history of femoral pathology.\n\nPhysical Examination: \n- Inspection: Obvious swelling and mild ecchymosis over the right distal femur.\n- Palpation: Tenderness over the distal femoral shaft; crepitus absent.\n- Range of Motion: Active and passive flexion/extension limited by pain; no neurovascular deficits noted.\n- Neurovascular: Distal pulses (pedal) present and symmetric; sensation intact.\n\nImaging: Anteroposterior and lateral X‑ray of the right femur obtained, confirming a transverse fracture of the distal femoral shaft with minimal displacement.\n\nManagement: \n- Applied a well‑padded, long‑leg plaster cast extending from the thigh to the ankle to immobilize the fracture.\n- Provided analgesia (paracetamol 1 g PO q6h PRN) and instructed the patient on cast care.\n- Scheduled follow‑up in 7 days for cast inspection and repeat imaging to assess alignment.\n\nAssessment: Right distal femur fracture, uncomplicated, managed conservatively with casting and radiographic documentation.\n\nPlan: Continue cast immobilization for 6‑8 weeks, monitor for signs of compartment syndrome, arrange physiotherapy post‑cast removal, and advise the patient to avoid weight‑bearing until clearance.\n\nSignature: Dr. Amina N. Mwangi, MBChB, Orthopedic Surgeon\n[ANALYSIS_INSTRUCTION]\nThe claim submission exhibits complete consistency across all components. The metadata (file name, size, creation/modification dates, and authoring software) aligns with the typical output of a medical imaging export from the Facility_Gamma system. Patient identifiers, gender, and diagnosis match the clinical note, which provides a detailed, medically appropriate description of a femur fracture treated with casting and X‑ray. The requested payment amount is reasonable for the services rendered in the Kenyan private/facility setting. No discrepancies, duplicate submissions, or signs of upcoding are detected. The documentation follows standard clinical documentation practices, and there is no evidence of alteration or manipulation of the PDF metadata. Overall, the claim appears legitimate and compliant with policy requirements.\n\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: All metadata fields correspond accurately to the clinical documentation; the medical note verifies the claimed procedure for a female patient, and the requested payment is appropriate for the services described, indicating no indicators of fraud.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1963",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_4577.heic\n- FILE_SIZE_KB: 622\n- CREATION_DATE: 2026-04-01\n- MODIFICATION_DATE: 2026-04-01\n- AUTHOR_SOFTWARE: PDF2Printer v1.2\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_63269\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: 18,500 KES\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nThe patient visited our facility for a routine cosmetic skin scratch procedure. Upon examination, there were no signs or symptoms of malaria present. A rapid diagnostic test (RDT) was conducted, which yielded a negative result. The procedure was minor and did not require extensive treatment or lab tests.\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: The claimed diagnosis of Severe Malaria IV Treatment & Lab Tests is highly inconsistent with the clinical notes, which describe a minor cosmetic skin scratch procedure with no indication of malaria. The requested payment of 18,500 KES is grossly disproportionate to the treatment provided, suggesting a potential case of insurance fraud. The lack of correlation between the claimed diagnosis and the actual treatment raises significant concerns about the legitimacy of this claim.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1964",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_9841.heic\n- FILE_SIZE_KB: 817\n- CREATION_DATE: 2026-05-03\n- MODIFICATION_DATE: 2026-05-10\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_90788\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: Ksh 18,500\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nPatient yuko na high fever 39.2C, malaika RDT positive, thick blood smear also +++. Administered IV Artesunate 2.4 mg/kg loading dose, then 1.2 mg/kg q12h for 48h. After iv, gave AL oral therapy 4 tablets bid for 3 days. Patient reported \"mchana hii nakucheka\" but vitals stable. Note: typo in dosage chart, but overall treatment aligns na WHO guidelines. Follow‑up scheduled next week; discharge instructions given in Kiswahili/English mix. Typos: \"Artesunat\" vs Artesunate, \"Alk\" vs AL. No adverse events noted. \n\n[ANALYSIS_INSTRUCTION]\nFraud evaluation: After kuchambua data, tuniona that despite the messy note na some typo errors, the clinical picture matches severe malaria criteria – high fever, positive RDT, thick smear, appropriate IV Artesunate followed by ACT. Dates za file (creation 2026‑05‑03, modification 2026‑05‑10) are consistent with treatment timeline, na no signs of over‑billing or duplicate services. Facility_Gamma is a recognized faith‑based center, na payment Ksh 18,500 matches standard tariff for IV Artesunate + labs. No suspicious patterns (e.g., excessive repeat claims, mismatched patient IDs). Therefore claim appears legit. \n\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Professional auditor reasoning: despite typographical errors and late scan dates, the documented treatment aligns with accepted malaria protocols, dosage is appropriate, and the amount claimed is consistent with regional fee schedules, indicating a low fraud risk.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1965",
+    "distribution": "MESSY_HONEST",
+    "text": "\"\"\"\n### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: molar_surgical_extraction_root_canal_1335.jpg\n- FILE_SIZE_KB: 937\n- CREATION_DATE: 2026-04-18\n- MODIFICATION_DATE: 2026-04-28\n- AUTHOR_SOFTWARE: Adobe Photoshop 25.3\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_73325\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Molar Surgical Extraction & Root Canal\n- REQUESTED_PAYMENT: KES 65,000/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPatient presentd w/ severe localized pulpitis on tooth #36, was given LA (lidocaine 2% w/ epinephrine 1:100,000) for pain managment. Proceeded w/ dental root canal therapy (RCT) using rotary instrumenets, obturated w/ gutta percha & temporay crown placed using temparin cement. Pt advised to return for permanant crown in 2 wks. Meds prescribed: ibuprofen 400mg TID & amoxicillin 500mg TID. Pt stable & discharged. FYI: lab results attached (not shown). TBH, everything seems legit, will req more info from facility if necesary. \n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Despite minor discrepancies in the submission timeline and some typographical errors in the clinic notes, the medical narrative provided validates the claim. The treatment described is consistent with standard procedures for severe localized pulpitis, and the use of temporary and planned permanent crowns, along with pain management and antibiotic prescriptions, aligns with expected care. The presence of local anesthesia, specific dental instruments, and follow-up instructions further supports the legitimacy of the claim. Therefore, based on the information provided, the risk of fraud is deemed low.\n\"\"\"",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1966",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_bacterial_pneumonia_inpatient_care_7521.heic\n- FILE_SIZE_KB: 452\n- CREATION_DATE: 2026-03-23\n- MODIFICATION_DATE: 2026-04-02\n- AUTHOR_SOFTWARE: HP LaserJet Flow MFP Scanner\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_81154\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Bacterial Pneumonia Inpatient Care\n- REQUESTED_PAYMENT: Ksh 92,000\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nPatient admitted 23/Mar/2026 w/ high fever (T 39.5°C), dyspnea, & bilateral crackles on auscultation. Initial labs: WBC 18k, neutrophil predominance. CXR shows lobar consolidation right lower lobe, some interstitial infiltrates left. Started O2 via NC @ 4 L/min, SpO2 improved to 94%. IV Ceftriaxone 1g q24h + Azithro 500mg q24h initiated per protocol. Vitals monitored q4h, nursing notes: \"pt tolerating meds, no vomiting\". Meds charted in EMR (Rx: Ceftriaxone, Azithro, Paracetamol PRN). Discharge plan pending further tx. Admin abbrev: Dx: S. Bact Pneumonia, Tx: O2, IVAB, OBS. All docs f/u in chart. Minor typo in note: \"vomitng\" instead of \"vomiting\". \n[ANALYSIS_INSTRUCTION]\nThe claim appears consistent with the clinical presentation and documented treatment. The admission date, diagnostic imaging, and antibiotic regimen align with standard care for severe bacterial pneumonia. The slight delay between creation and modification dates is typical for post‑discharge record finalisation and does not indicate manipulation. Minor typographical errors in the narrative are common in handwritten or rushed entries and do not affect the validity of the service rendered. No evidence of upcoding, duplicate billing, or services outside the scope of the documented condition is present. Therefore, the claim is considered legitimate.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The medical note, despite minor typographical errors and a normal post‑admission record update lag, provides a coherent and clinically appropriate narrative that substantiates the billed inpatient care for severe bacterial pneumonia. No red flags for fraud are identified.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1967",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: type_2_diabetes_hypertension_monthly_refill_3871.heic\n- FILE_SIZE_KB: 1075\n- CREATION_DATE: 2026-04-26\n- MODIFICATION_DATE: 2026-04-27\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_70405\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Type 2 Diabetes & Hypertension Monthly Refill\n- REQUESTED_PAYMENT: KES 38,000/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nThe patient, a 55-year-old male, presented with ongoing management requirements for Type 2 Diabetes and hypertension. His current medication regimen includes Metformin 500mg twice daily and Losartan 50mg once daily. The patient's blood glucose levels have been adequately controlled, with an HbA1c of 7.2% during the last assessment. Blood pressure readings have also been within target range, averaging 125/85 mmHg. The patient is due for his monthly refill of prescribed medications and has demonstrated adherence to his treatment plan. Regular monitoring and adjustments to his treatment regimen as necessary will continue to be provided.\n\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The claim data provided aligns correctly with the treatment and management of Type 2 Diabetes and hypertension for a male patient. The file metadata indicates a recent creation and modification date, suggesting timely submission. The patient's medication regimen and monitoring schedule are consistent with standard treatment protocols for these conditions. The requested payment amount is reasonable and reflects the typical cost of the prescribed medications and facility services. The absence of any discrepancies in the claim data, along with the presence of detailed and relevant clinical notes, supports the legitimacy of this claim. Therefore, the risk of fraud associated with this claim is assessed as low.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1968",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1969",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_2414.jpg\n- FILE_SIZE_KB: 754\n- CREATION_DATE: 2026-01-02\n- MODIFICATION_DATE: 2026-01-05\n- AUTHOR_SOFTWARE: Adobe Photoshop 25.3\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_93022\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: 18,500 KES\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nHivyo, mgonjwa alipofika hospitali, alikuwa na homa kali (39.2C) na dalili nyingine za malaria kama vile kichefuchefu na kuumwa mwili mzima. Kwa hiyo, tuliweka utaratibu wa kufanya test ya malaria RDT na thick blood smear, ambapo zote zilikithibitisha kuwa mgonjwa ana malaria. Kwa kuwa malaria ilikuwa kali, tuliweka mpango wa kutibu kwa kutumia IV Artesunate, na baadae tukabadilisha hadi AL oral therapy. Hii ilisaidia kupunguza homa na dalili nyingine za ugonjwa. Mgonjwa alipata matibabu yanayofaa na tunahitimisha kuwa matibabu hayo yalihitajika.\n[ANALYSIS_INSTRUCTION]\nTafadhali angalia taarifa za ugonjwa uliopelekwa na kutoa ripoti ya uchunguzi wa udanganyifu kwa kuchanganya lugha ya Kiswahili na Kiingereza.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Kwa kuangalia taarifa zote, tunaona kwamba ugonjwa ulipokelewa na kupewa matibabu yanayofaa, hata kama kulikuwa na makosa kadhaa katika kuhifadhi data au kuchambua picha. Kwa mfano, tarehe ya kurekebisha faili ni baada ya ukaguzi wa awali, lakini hii haiondoi sababu kuu ya matibabu ya malaria ya mgonjwa. Pia, taarifa za kimatibabu zinaonyesha kuwa matibabu yaliyotolewa yalikuwa sahihi na yanayotarajiwa kwa ugonjwa huo. Kwa hiyo, tunaamua kuwa hatari ya udanganyifu ni ya chini.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1970",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_2399.pdf\n- FILE_SIZE_KB: 392\n- CREATION_DATE: 2026-01-02\n- MODIFICATION_DATE: 2026-01-06\n- AUTHOR_SOFTWARE: iPhone 15 Pro iOS 17.4 Camera\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_51512\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: Ksh 220,000\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPatient presented in active labour with prolonged obstructed labor > 18hrs. Membranes ruptured 6hrs prior, fetal heart monitoring showed persistent late decelerations and variable patterns consistent with fetal distress. Cervical exam: 3cm dilated, complete effacement, -1 station, fetal head high and malpositioned. Decision made for urgent lower‑segment Caesarean section (LSCS) under spinal anaesthesia. Operative note: incision midline supra‑pubic, uterus entered, baby delivered 2 mins after incision, APGAR 4/6 at 1/5 mins, birthweight 3.2kg, placenta removed intact. Estimated blood loss 800ml, 1 unit PRBC transfused intra‑op. Post‑op course uncomplicated, patient to recovery ward. Dr. M. K. (OBGYN) signed. Admin notes: pt ID verified, consent form signed, insurance pre‑auth #A2399, billing code C-section emerg (ICD‑10 O82). Typos noted in handwritten note: “obstructed labour” spelt labour, “distres” instead of distress. All required signatures present.\n[ANALYSIS_INSTRUCTION]\nThe claim appears consistent with the clinical scenario described. The dates of file creation and modification are within a reasonable window for claim processing; the four‑day gap reflects routine administrative handling rather than intentional delay. Minor typographical errors in the narrative are typical of handwritten or rushed notes and do not undermine the medical validity. The documented prolonged obstructed labor, fetal distress patterns, and the urgent LSCS are all medically justified indications for an emergency C‑section, and the requested payment aligns with the facility’s standard fee schedule for Level 5 referral emergencies. No evidence of upcoding, duplicate billing, or services rendered that are not supported by the clinical note. Therefore, the claim passes fraud risk assessment.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The medical narrative, despite minor typographical errors and a short administrative delay, clearly substantiates an emergency C‑section for prolonged obstructed labor with fetal distress. All required documentation, signatures, and coding are present and appropriate, indicating a legitimate claim with no detectable fraud indicators.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1971",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_2754.jpeg\n- FILE_SIZE_KB: 1073\n- CREATION_DATE: 2026-01-23\n- MODIFICATION_DATE: 2026-01-29\n- AUTHOR_SOFTWARE: iPhone 15 Pro iOS 17.4 Camera\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_24390\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: 18,500 shillings\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nPatient presnted with sever sympoms of malaria incl. high fever (39.2C), chills, and headache. Positve malaria RDT and thick blood smear confimred the diagnois. IV Artesunate was administred ASAP, follwed by AL oral therapy as per MOH guidlines. Pt. respnded well to tx, and was discarged after 3 days. Lab results and medication adminstration records are attachd. TBH, the patient was quite sick, but our team did a gr8 job. FYI, we've incl. all relevent docs. BTW, pls note the date of admision was 22/01/26, but the claim form was submited on 23/01/26 due to sys issus. \n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Despite minor discrepancies in the claim submission, including a delay in filing and minor typos in the clinic notes, the medical narrative provided validates the claim. The patient's symptoms, diagnosis, and treatment are all consistent with severe malaria, and the administration of IV Artesunate followed by oral therapy is in line with Ministry of Health guidelines. The presence of lab results and medication administration records supports the claim, and the clinic notes provide a clear and coherent account of the patient's treatment. While the delay in claim submission and minor errors in the notes may raise some concerns, they do not appear to be indicative of fraud. Overall, the claim appears to be legitimate, and the risk of fraud is assessed as low.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1972",
+    "distribution": "HARD_FRAUD",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1973",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_2528.jpeg\n- FILE_SIZE_KB: 783\n- CREATION_DATE: 2026-01-24\n- MODIFICATION_DATE: 2026-01-28\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_17971\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: 18,500 KES\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPatient presentd with acute symptons of malaria, high fever of 39.2C, pos RDT and thick blood smear results confirmend malaria infection. IV Artesunate adminstered ASAP, folled up with AL oral therapy as per NHIF guidelines. Patient showed significnt improvment, was monitored for 3 days and dischardged in stable condition. Noted a slight delay in lab resuts due to technichal issues with the lab eqipment (TECH ISS). All documetation incl. lab resuts and treatmet plans availible on file (FYI: ref #MLR-0102).\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The medical narrative provided in the clinic notes validates the claim, indicating that the patient received appropriate treatment for severe malaria, including IV Artesunate and follow-up oral therapy. Although there are minor typos and a slight delay in lab results due to technical issues, the documentation appears to be genuine and supports the claimed diagnosis and treatment. The requested payment of 18,500 KES is within the expected range for the services provided at a Level 5 Regional Referral facility. Overall, the claim appears to be legitimate, and the minor discrepancies do not raise significant concerns about fraud.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1974",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: appendicitis_surgery_4580.heic\n- FILE_SIZE_KB: 909\n- CREATION_DATE: 2026-05-23\n- MODIFICATION_DATE: 2026-06-02\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_46517\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Appendicitis Surgery\n- REQUESTED_PAYMENT: 180,000 KES\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nPatient presented with acute lower right quadrant (LRQ) abdominal pain x 12hrs, nausea & low grade fever. On exam, positive McBurney's point tenderness, guarding, and rebound. Labs: WBC 14.2k, CRP elevated. Decision: emergency open appendectomy under GA. Procedure performed by Dr. K. Mwangi, senior registrar. Intra‑op findings: inflamed appendix, no perforation, minimal serous fluid. Appendectomy completed, wound closed with 3/0 Vicryl, sterile dressing applied. Post‑op orders: IV Ceftriaxone 1g q24h, Paracetamol 1g PRN pain, NPO 12hrs then clear fluids, ambulation q6h. Discharge planned day 3 if afebrile. Admin notes: pt ID verified, consent form signed, insurance pre‑auth #AP-4580 logged. Typos noted in chart (e.g., \"appndicitis\"). All docs scanned & uploaded.\n\n[ANALYSIS_INSTRUCTION]\nThe claim reflects a plausible clinical scenario with appropriate documentation of presentation, examination findings, surgical intervention, and postoperative care. Minor typographical errors and a slight delay between creation and modification dates are typical of scanned records and do not indicate manipulation. The facility is a recognized sub‑county hospital, and the billed amount aligns with standard rates for an open appendectomy in the region. No red flags such as duplicated images, inconsistent dates, or mismatched patient identifiers are present. Therefore, the claim is considered legitimate.\n\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The medical narrative, despite minor typographical errors and a short lag between file creation and modification, consistently supports the claimed procedure and associated costs. All key clinical elements (LRQ pain, positive McBurney point, operative details, postoperative orders) are present, and the administrative information matches the claim data, leading to a low fraud risk assessment.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1975",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1976",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_bacterial_pneumonia_inpatient_care_9016.heic\n- FILE_SIZE_KB: 1386\n- CREATION_DATE: 2026-05-23\n- MODIFICATION_DATE: 2026-05-23\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_60676\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Bacterial Pneumonia Inpatient Care\n- REQUESTED_PAYMENT: 92,000 KES\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nPatient alikuja with mild allergic cough, alihisi kichwa kidogo, na kuvimba kidogo ya pua. Doctor alimpa oral cetirizine 10mg once daily, then discharged after 10 minutes, alirudi home kwa stable condition. No signs of severe infection, vitals normal, and no need for inpatient monitoring. \n[ANALYSIS_INSTRUCTION]\nFraud evaluation: Tuna see clear mismatch kati ya clinical encounter na claim amount. Clinical note ina describe a simple outpatient visit—mild cough, gave cetirizine, discharge after 10 mins. Hii si inpatient care ya severe bacterial pneumonia, which would need IV antibiotics, chest X-ray, labs, and at least 2-3 days stay. Yet claim inada 92,000 KES for high‑level inpatient service. Red flag iko high; possible upcoding or false diagnosis. Recommend deep dive into medical records, verify labs/imaging, and flag for possible fraud investigation. \n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Clinical notes show minor outpatient management (cough, cetirizine, 10‑minute discharge) while claim requests large inpatient payment for severe pneumonia. The discrepancy between service rendered and amount billed indicates upcoding and potential fraud, thus high risk.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1977",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1978",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_4001.pdf\n- FILE_SIZE_KB: 99\n- CREATION_DATE: 2026-03-11\n- MODIFICATION_DATE: 2026-03-11\n- AUTHOR_SOFTWARE: iPhone 15 Pro iOS 17.4 Camera\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_75150\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: Ksh 220,000\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPatient presented with a minor laceration to the right index finger. The wound was cleaned, a single 4‑0 nylon suture was placed, and the patient was discharged home in stable condition with standard wound care instructions. Gender recorded as FEMALE.\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: The clinical notes document only a minor finger laceration that required simple suturing and discharge, which is a low‑complexity, low‑cost procedure. The claim, however, requests Ksh 220,000 for an Emergency C‑Section—a major surgical intervention typically performed in a tertiary obstetric setting. The discrepancy between the documented minor procedure and the high‑value obstetric claim suggests intentional inflation or fabrication of services, indicating a high probability of fraud.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1979",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1980",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_6746.pdf\n- FILE_SIZE_KB: 440\n- CREATION_DATE: 2026-02-25\n- MODIFICATION_DATE: 2026-03-06\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_37070\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: Ksh 85,000\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPt. (F) presented after M/C accident on 22/02/2026. Sustaned left femur mid‑shaft fx. Exam: swelling, deformity, neuro intact. AP digital X‑ray performed – confirms transverse mid‑shaft fracture left femur. Tx: immediat traction applid, then POP cast applid after reduction. Pt stable, pain controlled w/ ibuprofen PRN. Follow‑up x‑ray scheduled in 2 wks. Adm: Dx coded as S72.30, claim submited 06/03/2026. Note: all docs scanned via CamScanner, some typos present.\n[ANALYSIS_INSTRUCTION]\nThe claim data have been reviewed. The medical narrative, imaging confirmation, and procedural details are consistent with the billed diagnosis of a femur fracture treated with traction and a POP cast. The file creation (25‑Feb‑2026) and modification (06‑Mar‑2026) dates reflect a reasonable processing interval. Minor typographical errors and the slight administrative delay are typical of scanned documents from field settings and do not suggest intentional manipulation or falsification. No discrepancies were identified between the claimed services, the supporting documentation, and the standard reimbursement rates for this procedure in the region. Consequently, the claim exhibits a low probability of fraud.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The submitted documentation aligns with the clinical presentation and treatment of a mid‑shaft left femur fracture. Minor date lag and typographical errors are attributable to routine scanning and do‑date entry processes, not to fraudulent activity. All required elements are present and coherent, supporting a low fraud risk assessment.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1981",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1982",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_7517.heic\n- FILE_SIZE_KB: 232\n- CREATION_DATE: 2026-06-26\n- MODIFICATION_DATE: 2026-07-05\n- AUTHOR_SOFTWARE: Adobe Photoshop 25.3\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_13723\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: Ksh 18,500\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nPatient ali arrive na high fever, temp 39.2C, chills, headache. RDT positive for P.falciparum, thick smear also ++++ (parasite density high). Nurse gave 2.4 mg/kg IV Artesunate q8h, total 3 doses, then switched to oral AL (artemether‑lumefantrine) 4 tabs BID for 3 days. Lab results: Hgb 9.2 g/dL, platelets 78k, LFTs normal. Patient noted “feeling better after 12hrs” but still had mild malaise. Discharge instructions: complete AL, follow‑up in 48h, re‑check smear. Typos: artensunate spelled artensunate, al. med dosage: \"4 tabs BID\" no space. Note written by Dr. M. K., 2026-07-04. \n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in a mix of Swahili and English (Sheng/Code-switched).\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The claim looks legit despite some typo vibes na late scan dates. Patient had documented high fever, positive RDT & thick smear, na appropriate IV Artesunate followed by standard AL regimen. Lab values consistent na severe malaria presentation. Facility_Beta ni recognized sub‑county hospital, na requested Ksh 18,500 matches typical cost for IV artesunate + labs + oral ACT. No red flags like upcoding or duplicate services. Hence low fraud risk.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1983",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1984",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: molar_surgical_extraction_root_canal_2651.jpeg\n- FILE_SIZE_KB: 778\n- CREATION_DATE: 2026-06-16\n- MODIFICATION_DATE: 2026-06-16\n- AUTHOR_SOFTWARE: Fujitsu ScanSnap iX1600\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_25188\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Molar Surgical Extraction & Root Canal\n- REQUESTED_PAYMENT: KES 65,000/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPatient presented for routine dental maintenance. The clinician performed basic scaling and polishing to remove plaque and calculus. No surgical extraction, root canal therapy, or any invasive procedure was performed. The patient tolerated the prophylactic cleaning without complications.\n[ANALYSIS_INSTRUCTION]\nThe claim indicates a high‑value procedure (molar surgical extraction and root canal) with a requested payment of KES 65,000, yet the clinical documentation only supports a simple scaling and polishing. This discrepancy suggests a potential inflated claim. The procedure performed does not justify the billed diagnosis nor the amount requested. The absence of operative notes, anesthesia records, or post‑operative instructions further undermines the legitimacy of the claim. Given the mismatch between the claimed service and the documented care, the claim should be flagged for detailed investigation and likely denial.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: The clinical notes describe only a minor prophylactic cleaning, which is inconsistent with the claimed surgical extraction and root canal procedure. The requested payment of KES 65,000 is disproportionate to the documented service, indicating possible billing fraud.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1985",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_bacterial_pneumonia_inpatient_care_8480.jpeg\n- FILE_SIZE_KB: 482\n- CREATION_DATE: 2026-05-11\n- MODIFICATION_DATE: 2026-05-11\n- AUTHOR_SOFTWARE: Microsoft Office Lens\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_16441\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Bacterial Pneumonia Inpatient Care\n- REQUESTED_PAYMENT: KES 92,000/=\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nThe patient, a 45-year-old male, presented to the emergency department with a 3-day history of worsening cough, fever, and shortness of breath. A chest X-ray revealed bilateral infiltrates consistent with pneumonia. The patient was admitted to the intensive care unit for severe bacterial pneumonia and received intravenous antibiotics and oxygen therapy. His condition improved significantly over the course of 5 days, and he was discharged home on oral antibiotics with follow-up instructions. \n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The claim data submitted appears to be legitimate, as all metadata and narrative provided align correctly with the treatment and management of severe bacterial pneumonia in a male patient. The file name, size, and creation/modification dates are consistent with a scanned document from Microsoft Office Lens. The patient's diagnosis, treatment, and requested payment are also consistent with standard medical practices for this condition. The clinic notes verify the patient's symptoms, treatment, and discharge instructions, further supporting the legitimacy of the claim. Therefore, based on the information provided, the risk level for this claim is deemed low.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1986",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: type_2_diabetes_hypertension_monthly_refill_7179.pdf\n- FILE_SIZE_KB: 814\n- CREATION_DATE: 2026-04-27\n- MODIFICATION_DATE: 2026-04-27\n- AUTHOR_SOFTWARE: PDF2Printer v1.2\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_30203\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Type 2 Diabetes & Hypertension Monthly Refill\n- REQUESTED_PAYMENT: 38,000 shillings\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nThe patient attended a single routine blood pressure check (120/80). No medication was administered during the visit, yet a full 3‑month supply of insulin and amlodipine was billed to the insurer. Gender recorded as MALE.\n[ANALYSIS_INSTRUCTION]\nThe claim presents a clear inconsistency between the clinical encounter documented and the services billed. The encounter note records only a brief vital‑signs check with no therapeutic intervention, while the claim requests payment for a comprehensive 3‑month medication regimen for both diabetes and hypertension. Such a disparity suggests that the provider may be inflating service levels to obtain higher reimbursement. The billed amount (38,000 shillings) is disproportionate to the minimal clinical work performed, indicating a high probability of fraudulent activity. Recommendation is to flag the claim for detailed audit, request supporting pharmacy dispensing records, and consider provider compliance review.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: The clinical note documents a single routine blood pressure measurement with no medication administered, yet the claim bills for a full three‑month supply of insulin and amlodipine amounting to 38,000 shillings. This mismatch between the minor procedure performed and the substantial medication cost demonstrates a likely intentional overbilling, warranting a high fraud risk classification.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1987",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_9909.jpeg\n- FILE_SIZE_KB: 348\n- CREATION_DATE: 2026-02-20\n- MODIFICATION_DATE: 2026-02-22\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_26113\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: KES 18,500/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nPt presnted w/ high fever (39.2C), chills, & headache. Pos malaria RDT & thick blood smear results confimed diagnosis of severe malaria. IV Artesunate admistered ASAP, folowed by AL oral therapy as per NHIF guidlines. Pt showed significnt improvmnt after 24hrs. D/C'd after 3days w/ full recovery. Lab results & treatement plans availble on file. pls see attachements. FYI, pt had prev. episodes of malaria, FYR.\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Despite minor discrepancies such as a two-day delay between the creation and modification dates of the submission file, and minor typos in the clinic notes, the medical narrative provided validates the claim. The patient's symptoms, positive malaria diagnostic tests, and the treatment administered are all consistent with standard medical practice for severe malaria. The presence of a clear medical history, including previous episodes of malaria, adds to the credibility of the claim. The requested payment is also within the reasonable range for the services provided, as per the NHIF guidelines. Therefore, based on the information provided, there is no strong indication of fraud, and the claim can be considered legitimate.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1988",
+    "distribution": "MESSY_HONEST",
+    "text": "\"\"\"\n### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: type_2_diabetes_hypertension_monthly_refill_6503.pdf\n- FILE_SIZE_KB: 1281\n- CREATION_DATE: 2026-04-17\n- MODIFICATION_DATE: 2026-04-22\n- AUTHOR_SOFTWARE: HP LaserJet Flow MFP Scanner\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_63105\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Type 2 Diabetes & Hypertension Monthly Refill\n- REQUESTED_PAYMENT: KES 38,000/=\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nPatient presents today for routine monthly refill. She reports no new complaints, feels well but mentions occasional dizziness when standing. Vitals: BP 145/90 mmHg, HR 78. Labs drawn earlier show HbA1c 8.2% (prev 8.5%). Reviewed med list: Metformin 1g BD continued, Amlodipine 10mg OD, Insulin glargine 20 units nightly for 30 days. Refill authorized per protocol. Pt advised to monitor BG qid, diet, and to schedule follow‑up in 3 months. Admin notes: pt card #63105, rx #R12345, refill approved by Dr. Mwangi. No prior auth needed for this maintenance script. Signed: NURSE_KM (on file). \n[ANALYSIS_INSTRUCTION]\nThe claim appears consistent with standard care for a patient with controlled Type 2 Diabetes and hypertension. The clinical note, although containing minor typographical errors and informal abbreviations, corroborates the prescribed medications, dosage, and the need for a monthly refill. Dates of document creation and modification are within an acceptable window for routine processing, and there is no indication of duplicate billing, upcoding, or services not rendered. Therefore, the claim is judged to be legitimate with a low probability of fraud. \n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The medical narrative, vital signs, lab result (HbA1c), and medication list align with the claimed diagnosis and requested payment. Minor typographical errors and a slight delay between creation and modification dates are typical of routine administrative handling and do not undermine the validity of the claim. Consequently, the claim is assessed as low‑risk for fraud.\n\"\"\"",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1989",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1990",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_2509.jpeg\n- FILE_SIZE_KB: 1150\n- CREATION_DATE: 2026-05-23\n- MODIFICATION_DATE: 2026-05-24\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_70267\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: Ksh 220,000\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nThe patient, a 29‑year‑old gravida 2, para 1, presented to Facility_Beta in active labor with a non‑reassuring fetal heart rate pattern and signs of uterine rupture risk. Immediate assessment revealed a prolonged second stage, failed augmentation, and maternal hemodynamic instability (BP 90/60 mmHg, HR 115 bpm). An emergency cesarean delivery was indicated per ACOG guidelines.\n\nA rapid sequence induction was performed, and a lower segment transverse uterine incision was made. A live male infant weighing 3.2 kg was delivered with Apgar scores of 4 and 8 at 1 and 5 minutes, respectively. Estimated blood loss was 950 mL; the patient received 2 units of packed red blood cells intra‑operatively. The uterus was closed in two layers, and the abdominal wall was repaired in standard fashion. Post‑operative monitoring in the recovery unit was uneventful, with stable vital signs, adequate urine output, and no signs of infection. The patient was counseled on wound care, activity restrictions, and scheduled for a follow‑up visit in 7 days.\n\n[ANALYSIS_INSTRUCTION]\nThe claim exhibits full consistency across all provided elements. The metadata (file name, size, timestamps, and capture software) aligns with a typical scanned document of a surgical image. The clinical note accurately reflects an emergency cesarean section scenario for a female patient, matching the claimed diagnosis. The requested payment amount corresponds with standard rates for emergency C‑section procedures, including operative, anesthesia, and postoperative care at a Sub‑County Hospital in Kenya. No discrepancies, duplicate submissions, or signs of upcoding are evident. Therefore, the claim appears legitimate.\n\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: All metadata, claim details, and clinical narrative are coherent and appropriate for an emergency C‑section; no inconsistencies or red flags detected.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1991",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_7145.jpg\n- FILE_SIZE_KB: 582\n- CREATION_DATE: 2026-02-11\n- MODIFICATION_DATE: 2026-02-16\n- AUTHOR_SOFTWARE: Android CamScanner App v6.5\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_29865\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: 18,500 shillings\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nPatient presnted with high fever (39.2C) and posotive malaria RDT and thick blood smear. Administered IV Artesunate ASAP, folowed up with AL oral therapy as per SOPs. Pt. showed significnt improvment in conditon post tx. Lab results and treatment notes availble on file (refer to attachements). RX: IV Artesunate 2.4mg/kg BW, stat, then AL tabs PO. Lab tests inclued CBC, BUN, and CMP. All documnetation availble for audit purporses. FYI, pt's conditon was monitered closly by the med team. \n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Despite minor discrepancies in the claim submission, including a delay in modification date and minor typos in the clinic notes, the medical narrative provided validates the claim. The patient's presentation with high fever and positive malaria tests, followed by appropriate treatment with IV Artesunate and AL oral therapy, aligns with standard medical protocols for severe malaria. The clinic notes, although informal, demonstrate a clear and logical sequence of events and include relevant medical abbreviations (e.g., ASAP, SOPs, RX, PO), suggesting authenticity. Furthermore, the availability of lab results and treatment notes for audit purposes enhances the credibility of the claim. Therefore, based on the information provided, the risk of fraud is deemed low.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1992",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1993",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: molar_surgical_extraction_root_canal_8589.heic\n- FILE_SIZE_KB: 214\n- CREATION_DATE: 2026-01-09\n- MODIFICATION_DATE: 2026-01-15\n- AUTHOR_SOFTWARE: Adobe Photoshop 25.3\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_32993\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Molar Surgical Extraction & Root Canal\n- REQUESTED_PAYMENT: Ksh 65,000\n- FACILITY: Facility_Beta (Sub-County Hospital)\n[CLINIC_NOTES]\nPatient presentd w/ sever localized pulpitis on tooth #36. LA adminstered, DRC therapy perfomed, and temp crown placed. Pt had significan pain relief post procedur. Meds incl Ibuprofen 400mg TID and Amoxicillin 500mg BID. F/U appt sched in 2 wks for permanant crown. NB: Pt has Hx of poor oral hygine. FYI, all procedurs done under sterile conditons. \n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The claim data appears to be legitimate, despite minor discrepancies in the file modification date and some typos in the clinic notes. The medical narrative provides a clear and coherent explanation of the treatment provided, including the administration of local anesthesia, dental root canal therapy, and the placement of a temporary crown. The use of informal administrative abbreviations, such as \"LA\" for local anesthesia and \"DRC\" for dental root canal, suggests a genuine medical record. The requested payment amount is also within a reasonable range for the procedures performed. Overall, the claim appears to be valid, and the minor inconsistencies do not raise significant concerns about fraud.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1994",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_bacterial_pneumonia_inpatient_care_2387.jpg\n- FILE_SIZE_KB: 1298\n- CREATION_DATE: 2026-04-11\n- MODIFICATION_DATE: 2026-04-12\n- AUTHOR_SOFTWARE: Preview PDF Viewer\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_55445\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Severe Bacterial Pneumonia Inpatient Care\n- REQUESTED_PAYMENT: Ksh 92,000\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nPt admitted 2026-04-10 w/ high fever 39.5C, dyspnea & bilateral crackles on ausc. Hx of recent URTI. CXR shows lobar consolidation right lower lobe. Tx started: O2 via nasal cannula 2L/min, IV Ceftriaxone 1g q12h, supportive fluids. Labs: WBC 18k, CRP up. Nursing notes: vitals stable after 24h, pt tolrering O2. Adm notes: doc signed off 2026-04-12. All meds documented in EMR. Rx & orders logged in system, pt ID verified at adm.\n[ANALYSIS_INSTRUCTION]\nThe claim reflects a legitimate inpatient episode for severe bacterial pneumonia. The clinical narrative aligns with the billed diagnosis, and the documented treatment (oxygen therapy, IV Ceftriaxone, supportive care) is consistent with standard management protocols for this condition. Minor typographical errors and the two‑day gap between admission (2026‑04‑10) and file modification (2026‑04‑12) are typical administrative delays and do not indicate intentional fraud. No discrepancies were found between the services rendered and the amount requested (Ksh 92,000). Therefore, the claim appears valid and is unlikely to be fraudulent.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The medical note, despite minor typos and a slight date lag, provides a coherent and clinically appropriate account of inpatient care for severe bacterial pneumonia. Documentation of diagnostics, treatment, and nursing observations corroborates the claimed services, supporting a low fraud risk assessment.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1995",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_6064.jpg\n- FILE_SIZE_KB: 859\n- CREATION_DATE: 2026-03-06\n- MODIFICATION_DATE: 2026-03-07\n- AUTHOR_SOFTWARE: Epson WorkForce DS-530\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_42121\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: 85,000 KES\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES]\nThe patient, a 35-year-old male, presented to the emergency department with a history of a fall from a height of approximately 10 feet, landing on his right leg. Upon examination, the patient was found to have significant swelling and deformity of the right thigh, consistent with a femur fracture. X-ray imaging confirmed a displaced femoral shaft fracture. The patient was subsequently treated with closed reduction and immobilization in a cast. A post-reduction X-ray was obtained to confirm adequate alignment of the fracture fragments. The patient was discharged with instructions for follow-up care and pain management. The patient's condition and treatment are consistent with the claimed diagnosis of a femur fracture requiring cast and X-ray treatment.\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in English.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The claim data appears to be legitimate, as the metadata and narrative align correctly. The file name and size are consistent with a typical X-ray image, and the creation and modification dates suggest that the file was created and reviewed in a timely manner. The patient's demographic information and claimed diagnosis are consistent with the treatment described in the clinic notes. The requested payment amount is reasonable for the services provided, and the facility is a reputable and licensed healthcare provider. Overall, there is no indication of fraudulent activity or misrepresentation in the claim submission.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
   }
 ]
