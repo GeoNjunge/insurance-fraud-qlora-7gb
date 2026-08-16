@@ -1,14 +1,14 @@
 {
-  "total_processed": 1995,
+  "total_processed": 2024,
   "distribution_counts": {
-    "PURE_LEGITIMATE": 733,
-    "HARD_FRAUD": 699,
-    "MESSY_HONEST": 563
+    "PURE_LEGITIMATE": 747,
+    "HARD_FRAUD": 704,
+    "MESSY_HONEST": 573
   },
   "language_counts": {
     "PURE_SWAHILI": 1074,
-    "PURE_ENGLISH": 297,
-    "CODE_SWITCHED_HYBRID": 624
+    "PURE_ENGLISH": 321,
+    "CODE_SWITCHED_HYBRID": 629
   },
   "recent_issues": [
     "Date anomaly in metadata",
@@ -2657,6 +2657,35 @@
     "synthetic_1992",
     "synthetic_1993",
     "synthetic_1994",
-    "synthetic_1995"
+    "synthetic_1995",
+    "synthetic_1996",
+    "synthetic_1997",
+    "synthetic_1998",
+    "synthetic_1999",
+    "synthetic_2000",
+    "synthetic_2001",
+    "synthetic_2002",
+    "synthetic_2003",
+    "synthetic_2004",
+    "synthetic_2005",
+    "synthetic_2006",
+    "synthetic_2007",
+    "synthetic_2008",
+    "synthetic_2009",
+    "synthetic_2010",
+    "synthetic_2011",
+    "synthetic_2012",
+    "synthetic_2013",
+    "synthetic_2014",
+    "synthetic_2015",
+    "synthetic_2016",
+    "synthetic_2017",
+    "synthetic_2018",
+    "synthetic_2019",
+    "synthetic_2020",
+    "synthetic_2021",
+    "synthetic_2022",
+    "synthetic_2023",
+    "synthetic_2024"
   ]
 }
