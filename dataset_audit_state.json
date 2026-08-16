@@ -1,14 +1,14 @@
 {
-  "total_processed": 1597,
+  "total_processed": 1610,
   "distribution_counts": {
-    "PURE_LEGITIMATE": 631,
-    "HARD_FRAUD": 607,
-    "MESSY_HONEST": 359
+    "PURE_LEGITIMATE": 633,
+    "HARD_FRAUD": 611,
+    "MESSY_HONEST": 366
   },
   "language_counts": {
-    "PURE_SWAHILI": 1074,
-    "PURE_ENGLISH": 1,
-    "CODE_SWITCHED_HYBRID": 522
+    "PURE_SWAHILI": 1078,
+    "PURE_ENGLISH": 5,
+    "CODE_SWITCHED_HYBRID": 527
   },
   "recent_issues": [
     "Date anomaly in metadata",
@@ -804,7 +804,23 @@
     "Narrative mismatch is not present as the claimed diagnosis (Appendicitis Surgery) aligns with clinical notes",
     "Date anomaly: MODIFICATION_DATE precedes CREATION_DATE",
     "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)",
-    "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)"
+    "Narrative mismatch: claimed diagnosis (Emergency C-Section) does not align with clinical notes (minor finger wound)",
+    "Missing [CLINIC_NOTES_SWAHILI] or equivalent section",
+    "Date anomaly: MODIFICATION_DATE (2026-01-06) precedes CREATION_DATE (2026-01-12)",
+    "Missing [CLINIC_NOTES_SWAHILI] or equivalent section, instead found [CLINIC_NOTES] with English content",
+    "FORMAT_CHECK: Section [CLINIC_NOTES_SWAHILI] or equivalent is missing, found [CLINIC_NOTES] instead",
+    "Missing [CLINIC_NOTES_SWAHILI] or equivalent; found [CLINIC_NOTES] with English content",
+    "FORMAT_CHECK: Section [CLINIC_NOTES_SWAHILI] or equivalent is missing, found [CLINIC_NOTES] instead",
+    "LANGUAGE_CHECK: Target language is not met, expected Swahili content but found English",
+    "CLINICAL_LOGIC: Clinical note does not match the expected language for the target distribution",
+    "Missing [CLINIC_NOTES_SWAHILI] section (found [CLINIC_NOTES] with English content)",
+    "Language mismatch: clinical notes were in English instead of Swahili",
+    "FORMAT_CHECK: Missing mandatory section [CLINIC_NOTES_SWAHILI], found [CLINIC_NOTES]",
+    "PROMPT_LEAKAGE: Meta-instruction 'Ensure gender is MALE.' included inside clinical notes",
+    "LANGUAGE_CHECK: Target language requirement for Swahili/hybrid clinical notes was not met",
+    "FORMAT_CHECK: Section [CLINIC_NOTES_SWAHILI] or equivalent is missing, found [CLINIC_NOTES] instead",
+    "FORMAT_CHECK: Missing mandatory section [CLINIC_NOTES_SWAHILI], found [CLINIC_NOTES]",
+    "FORMAT_CHECK: Missing mandatory section [CLINIC_NOTES_SWAHILI], found [CLINIC_NOTES]"
   ],
   "audited_ids": [
     "synthetic_0144",
@@ -2403,6 +2419,19 @@
     "synthetic_1737",
     "synthetic_1738",
     "synthetic_1739",
-    "synthetic_1740"
+    "synthetic_1740",
+    "synthetic_1741",
+    "synthetic_1742",
+    "synthetic_1743",
+    "synthetic_1744",
+    "synthetic_1745",
+    "synthetic_1746",
+    "synthetic_1747",
+    "synthetic_1748",
+    "synthetic_1749",
+    "synthetic_1750",
+    "synthetic_1751",
+    "synthetic_1752",
+    "synthetic_1753"
   ]
 }

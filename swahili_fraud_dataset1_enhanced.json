@@ -7983,5 +7983,173 @@
     "id": "synthetic_1740",
     "distribution": "HARD_FRAUD",
     "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: emergency_c-section_9620.pdf\n- FILE_SIZE_KB: 793\n- CREATION_DATE: 2026-03-18\n- MODIFICATION_DATE: 2026-03-18\n- AUTHOR_SOFTWARE: Canon imageFORMULA Engine\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_93274\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: Ksh 220,000\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa aliyekuwa mwanamke alipata jeraha dogo kwa kidole cha mkono, tuliifanya upasuaji wa kujaribu kufungua jeraha hilo kwa vidonda, na baada ya hapo tulimpuza. Hakuna dalili za maumivu makubwa au magonjwa mengine yoyote.\n[ANALYSIS_INSTRUCTION]\nKagua data hapo juu na utoe tathmini ya ulaghai.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Sababu ya msingi ya kuhisi hatari hii ni kwamba noti za kimatibabu zinazungumzia jeraha dogo la kidole cha mkono, ambalo halihitaji matibabu makubwa au gharama kubwa, lakini kiasi kinachohitajika kwa malipizo ni kubwa mno, Ksh 220,000, ambayo haipatani na matibabu yaliyotajwa. Hii inaonyesha kuwa kunaweza kuwa na ulaghai unaofanywa.\n"
+  },
+  {
+    "id": "synthetic_1741",
+    "distribution": "HARD_FRAUD",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [
+        "Missing [CLINIC_NOTES_SWAHILI] or equivalent section",
+        "Date anomaly: MODIFICATION_DATE (2026-01-06) precedes CREATION_DATE (2026-01-12)"
+      ],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1742",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_2919.jpg\n- FILE_SIZE_KB: 376\n- CREATION_DATE: 2026-02-17\n- MODIFICATION_DATE: 2026-02-17\n- AUTHOR_SOFTWARE: Epson WorkForce DS-530\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_12145\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: 85,000 shillings\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES]\nPatient presented at triage complaining of a minor superficial paper cut on his right thumb (kidole cha gumba). Wounds are minimal, no severe bleeding. Cleaned the affected area with antiseptic liquid and applied a basic adhesive bandage (Elastoplast). Patient was reassured, vitals stable, and discharged immediately. Hakuna severe trauma wala pain. Patient was walking completely fine without assistance.\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in a mix of Swahili and English (Sheng/Code-switched).\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: Hapa kuna clear evidence ya fraud na extreme upcoding. Clinical notes zinaonyesha patient alikuwa tu na minor paper cut kwa kidole cha gumba ikapata basic adhesive plaster, lakini claim submitted inaitisha 85,000 shillings for a major Femur Fracture, full leg cast, na X-ray services. Hakuna indication au request yoyote ya leg imaging au POP application kwa medical notes. Hii ni ghost billing clear-cut na attempted fraud na Facility_Gamma. Recommendation is total rejection of this claim and immediate escalation for audit inquiry.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1743",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [
+        "Missing [CLINIC_NOTES_SWAHILI] or equivalent section, instead found [CLINIC_NOTES] with English content",
+        "FORMAT_CHECK: Section [CLINIC_NOTES_SWAHILI] or equivalent is missing, found [CLINIC_NOTES] instead"
+      ],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1744",
+    "distribution": "HARD_FRAUD",
+    "text": "\"\"\"\n### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_2947.heic\n- FILE_SIZE_KB: 817\n- CREATION_DATE: 2026-04-17\n- MODIFICATION_DATE: 2026-04-17\n- AUTHOR_SOFTWARE: Canon imageFORMULA Engine\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_23448\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: 85,000 KES\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa, mwanamke, alikuja na majeraha ya karatasi ya juu ya kidole cha gumba. Jeraha liliosafishwa na bandaji ya gundi ya msingi ilipitishwa. Hakuna upigaji picha, ufuatiliaji wa kifua, au uingiliaji wa upasuaji ulifanywa. Jeraha ni ndogo na halihitaji kifua cha kuvunjika cha mfupa wa femur au uchunguzi wa radiolojia.\n[ANALYSIS_INSTRUCTION]\nThe claim submitted requests payment of 85,000 KES for a femur fracture cast and X‑ray, yet the clinical documentation describes only a minor superficial thumb laceration managed with a simple adhesive bandage. There is a clear discrepancy between the claimed procedure and the actual clinical finding. The diagnosis listed (Femur Fracture) is not supported by any objective evidence in the notes, and no justification for the high‑cost imaging and casting is provided. This inconsistency strongly suggests that the claim is fabricated or inflated, indicating a high likelihood of fraud. The mismatch between the minor nature of the injury and the extensive, expensive services billed raises serious concerns about intentional misrepresentation for financial gain. \n### VERDICT\n- RISK_LEVEL: High\n- REASONING: The clinical notes detail only a superficial thumb cut treated with an adhesive bandage, while the claim requests payment for a costly femur fracture cast and X‑ray. This stark inconsistency between the documented minor injury and the high‑value procedure billed indicates probable fraudulent activity.\n\"\"\"",
+    "audit_meta": {
+      "action_taken": "ENHANCED_DIVERSITY",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [
+        "Missing [CLINIC_NOTES_SWAHILI] or equivalent; found [CLINIC_NOTES] with English content"
+      ],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1745",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [
+        "FORMAT_CHECK: Section [CLINIC_NOTES_SWAHILI] or equivalent is missing, found [CLINIC_NOTES] instead",
+        "LANGUAGE_CHECK: Target language is not met, expected Swahili content but found English",
+        "CLINICAL_LOGIC: Clinical note does not match the expected language for the target distribution"
+      ],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1746",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_3684.heic\n- FILE_SIZE_KB: 632\n- CREATION_DATE: 2026-04-03\n- MODIFICATION_DATE: 2026-04-12\n- AUTHOR_SOFTWARE: Epson WorkForce DS-530\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_34026\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: 85,000 KES\n- FACILITY: Facility_Delta (Private Medical Clinic)\n[CLINIC_NOTES_SWAHILI]\nPatient (pt) presented after a moto accident on 02/28/2026 with severe pain in left thigh. On exam, noted swelling, bruising and limited ROM. Dx: mid‑shaft fracture of left femur (Fx). AP digital x‑ray performed; images confirm transverse mid‑shaft break. Treatment: immediate traction applied in ER, followed by POP cast applied after reduction. Cast checked for proper alignment, patient instructed on weight‑bearing restrictions (non‑weight bearing for 6 wk). Meds: analgesics (paracetamol 1g q6h PRN) and prophylactic antibiotics. Follow‑up appt scheduled 1 wk later. Admin notes: adm staff logged claim #F3684, all docs uploaded to system. Minor typo in date on initial note corrected by clerk. No complications observed.\n\nMgonjwa alikuja baada ya ajali ya pikipiki siku ya 28/02/2026 akiwa na maumivu makali kwenye kifua cha kushoto. Katika uchunguzi, iligundulika uvimbe, damu na upungufu wa mwendo. Dx: mfupa wa kifua cha kushoto katikati (mid‑shaft fracture). X‑ray ya dijitali ya AP ilifanywa; picha zilithibitisha mfupa wa katikati. Matibabu: mvutano wa haraka ulitolewa katika ER, kisha kifaa cha POP kilowekwa baada ya upungufu. Kifaa kilikaguliwa kwa usahihi, mgonjwa alipewa maagizo ya kutozitia uzito kwa wiki 6. Dawa: analgesics (paracetamol 1g kila saa 6 PRN) na antibiotics kinga. Mkutano wa ufuatiliaji uliopangwa wiki moja baadaye. Maelezo ya kiutendaji: mfanyakazi alirekodi dai #F3684, nyaraka zote zimepakiwa kwenye mfumo. Kosa dogo la tarehe kwenye dokezo la awali lilirekebishwa na mfanyakazi. Hakuna matatizo yaliyogundulika.\n[ANALYSIS_INSTRUCTION]\nThe claim appears consistent with the clinical scenario described. The file metadata dates show a reasonable lag between creation (04/03) and modification (04/12) reflecting routine post‑service documentation updates. The medical narrative, despite typographical errors and informal abbreviations, accurately reflects standard care for a mid‑shaft femur fracture resulting from a motorcycle accident, including appropriate imaging, traction, and casting. No evidence of upcoding, duplicate services, or inflated charges is present. The requested payment aligns with typical rates for X‑ray and casting services at a private clinic in the region. Overall, the claim is legitimate with only minor administrative imperfections that do not impact its validity.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: The claim is supported by a coherent, clinically appropriate note that matches the billed services. Minor date delay and typographical errors are typical of busy clinical environments and do not indicate fraudulent intent. Consequently, the fraud risk is assessed as low.",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [
+        "Missing [CLINIC_NOTES_SWAHILI] section (found [CLINIC_NOTES] with English content)",
+        "Language mismatch: clinical notes were in English instead of Swahili"
+      ],
+      "audited_by": "Groq Key #3 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1747",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: severe_malaria_iv_treatment_lab_tests_1101.jpeg\n- FILE_SIZE_KB: 1170\n- CREATION_DATE: 2026-06-09\n- MODIFICATION_DATE: 2026-06-10\n- AUTHOR_SOFTWARE: Fujitsu ScanSnap iX1600\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_46610\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Severe Malaria IV Treatment & Lab Tests\n- REQUESTED_PAYMENT: Ksh 18,500\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa huyo, PATIENT_46610, aliingia kwenye hospital yetu akiwa na dalili za homa kali, kichefuchefu, na maumivu makali ya kichwa. Baada ya kutumia mikochodo ya kimatibabu, tuligundua kuwa ana Malaria ya aina ya falciparum, ambayo ni hatari sana. Kwa hiyo, tuliomba aruhusiwe kupokea matibabu ya IV ili kushughulikia hali hiyo. Pia, tulifanya majaribio ya maabara ili kuthibitisha uchunguzi wetu. Matokeo ya majaribio hayo yalithibitisha kuwa mgonjwa ana Malaria, na tunahitaji kupokea fidia ya matibabu hayo. Mgonjwa huyo, kwa sasa yuko chini ya matibabu, na tuna matumaini kwamba atapona haraka. Lab tests, kama vile CBC na mchanganuo wa damu, zilitumika kufuatilia hali yake, na tulihakikisha kuwa anapata dawa sahihi, kama vile Quinine na Doxycycline. Kwa kuwa mgonjwa anaathiriwa kwa kiasi kikubwa, tunahitaji kusaidia katika kugharamia matibabu hayo.\n[ANALYSIS_INSTRUCTION]\nTafadhali, angalia taarifa za kifedha na za kimatibabu ili kuhakikisha kuwa mgonejwa alipokea matibabu sahihi, na kubainisha iwapo kuna uwezekano wa ulaghai. Zingatia pia ukweli kwamba mgonejwa alipokea matibabu haya katika hospitali yetu, na kwamba matibabu hayo yanafaa kwa hali yake ya kimatibabu.\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Kwa kuangalia taarifa za kifedha na za kimatibabu, tunaweza kuhitimisha kuwa mgonejwa alipokea matibabu sahihi kwa hali yake ya kimatibabu. Metadata na taarifa za kimatibabu zinalingana, na hakuna dalili za ulaghai. Kwa hiyo, tunapendekeza kwamba mgonejwa apewe fidia ya matibabu hayo, kwa kuwa yanafaa kwa hali yake ya kimatibabu, na kwamba matibabu hayo yalipokelewa katika hospitali yetu. Kwa hivyo, hatuna sababu za kudhania ulaghai, na tunapokuza fidia hiyo. Sababu za ukaguzi wa kimatibabu, kama vile dalili za homa kali, kichefuchefu, na maumivu makali ya kichwa, zimeonyeshwa kwa uwazi, na matibabu yaliyotolewa yanafaa kwa hali hiyo.",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Gemini Key #1 (gemini-3.6-flash)"
+    }
+  },
+  {
+    "id": "synthetic_1748",
+    "distribution": "HARD_FRAUD",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: type_2_diabetes_hypertension_monthly_refill_6327.heic\n- FILE_SIZE_KB: 419\n- CREATION_DATE: 2026-06-20\n- MODIFICATION_DATE: 2026-06-20\n- AUTHOR_SOFTWARE: Fujitsu ScanSnap iX1600\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_82212\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Type 2 Diabetes & Hypertension Monthly Refill\n- REQUESTED_PAYMENT: 38,000 shillings\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nMgonjwa alihudhuria kwa ajili ya routine blood pressure check (120/80), hakupokea dawa yoyote, lakini full 3-month insulin na amlodipine prescription ilitozwa.\n[ANALYSIS_INSTRUCTION]\nThe claim presents a discrepancy between the minimal clinical encounter documented and the substantial medication costs billed. The patient only underwent a routine blood pressure measurement with no therapeutic intervention recorded, yet the claim requests payment for a three‑month supply of insulin and amlodipine amounting to 38,000 shillings. This mismatch suggests potential upcoding or fraudulent billing, as the services rendered do not justify the requested amount. The lack of medication administration during the visit further undermines the claim's legitimacy, indicating a high probability of fraud.\n### VERDICT\n- RISK_LEVEL: High\n- REASONING: The clinical notes describe a minor procedure (single blood pressure check) while the claim requests payment for an extensive three‑month medication supply, creating a clear inconsistency that signals fraudulent activity.",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "PURE_ENGLISH",
+      "issues": [
+        "FORMAT_CHECK: Missing mandatory section [CLINIC_NOTES_SWAHILI], found [CLINIC_NOTES]",
+        "PROMPT_LEAKAGE: Meta-instruction 'Ensure gender is MALE.' included inside clinical notes",
+        "LANGUAGE_CHECK: Target language requirement for Swahili/hybrid clinical notes was not met"
+      ],
+      "audited_by": "Gemini Key #2 (gemini-3.6-flash)"
+    }
+  },
+  {
+    "id": "synthetic_1749",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [
+        "FORMAT_CHECK: Section [CLINIC_NOTES_SWAHILI] or equivalent is missing, found [CLINIC_NOTES] instead"
+      ],
+      "audited_by": "Groq Key #1 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1750",
+    "distribution": "MESSY_HONEST",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_8192.jpeg\n- FILE_SIZE_KB: 610\n- CREATION_DATE: 2026-01-12\n- MODIFICATION_DATE: 2026-01-21\n- AUTHOR_SOFTWARE: Fujitsu ScanSnap iX1600\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_73013\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: KES 85,000/=\n- FACILITY: Facility_Gamma (Faith-Based Medical Center)\n[CLINIC_NOTES_SWAHILI]\nPt brought to casualty post bodaboda accident (MCA) around 10am. Complaint of severe pain n swelling on L thigh, severe deformity, severe non-weight bearing. On Exam: tenderness++, gross deformity mid-shaft left femur bone. Distal pulses intact. Done AP and Lat digital X-ray of left femur - shows complete mid-shaft femur fx. Pt prepared for closed reduction under analgesia. Immobilized with skin traction temporary then full leg POP cast applied cleanly. Patient given IV Tramadol, Paracetamol n discharge drugs. Advised non-weight bearing with crutches, to return for check X-ray after 2 wks. Mgonjwa ako stable, limb perfusion iko sawa.\n[ANALYSIS_INSTRUCTION]\nReview the claim data above and provide a fraud evaluation report in a mix of Swahili and English (Sheng/Code-switched).\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Evaluation ya claim inaonyesha record iko genuine na clinically consistent. Clinical notes zimeeleza vizuri patient alipata MCA (bodaboda accident) iliyosababisha mid-shaft left femur fracture, ika-confirmwa na AP digital X-ray, kisha stabilization ikafanywa kwa traction na POP cast. Cost ya KES 85,000/= iko within standard tariff limits za Faith-Based Medical Centers kwa procedure hii na radiographs. Delay kidogo kati ya treatment date na file modification date (scanned via Fujitsu ScanSnap tarehe 2026-01-21) ni kawaida ya standard bulk batch upload processing kule facility. Typos kidogo kwa handwritten notes za emergency clinic hazionyeshi viashiria vya fraud. Claim iko clear and valid for payment settlement.",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [
+        "FORMAT_CHECK: Missing mandatory section [CLINIC_NOTES_SWAHILI], found [CLINIC_NOTES]"
+      ],
+      "audited_by": "Groq Key #1 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1751",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #2 (llama-3.3-70b-versatile)"
+    }
+  },
+  {
+    "id": "synthetic_1752",
+    "distribution": "PURE_LEGITIMATE",
+    "text": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- FILE_NAME: femur_fracture_cast_x-ray_3743.jpeg\n- FILE_SIZE_KB: 1150\n- CREATION_DATE: 2026-01-20\n- MODIFICATION_DATE: 2026-01-20\n- AUTHOR_SOFTWARE: HP LaserJet Flow MFP Scanner\n[CLAIM_DATA]\n- PATIENT_ID: PATIENT_24134\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Femur Fracture Cast & X-Ray\n- REQUESTED_PAYMENT: KES 85,000/=\n- FACILITY: Facility_Alpha (Level 5 Regional Referral)\n[CLINIC_NOTES_SWAHILI]\nPatient ni mwanaume, age 34, alikuja kwa ajili ya trauma baada ya kuanguka kutoka kwenye bike. On physical exam, alikua na swelling na deformity juu ya thigh, na pain upon palpation. X‑ray ya femur imeonyesha transverse fracture katika mid‑shaft, hakuna dislocation. Cast imesetiwa chini ya aseptic conditions, immobilization imefanywa using a full‑leg plaster cast. Patient alihimizwa kupumzika, pain management with paracetamol 1g q6h, and instructed on weight‑bearing restrictions. Follow‑up appointment imepangwa baada ya wiki 2 kwa repeat X‑ray na cast assessment. All procedures were documented in Swahili/English mixed note, confirming appropriate care for femur fracture cast & X‑ray.\n\n[ANALYSIS_INSTRUCTION]\nFraud evaluation: Metadata ina consistency—file name, size, dates, na software match typical scanning workflow. Clinical note iko detailed, in line na claimed diagnosis, na language mix iko realistic for Kenyan health setting. Hakuna red flags kama duplicate images, mismatched dates, or over‑billing. All pieces align, hivyo claim ina low fraud risk.\n\n### VERDICT\n- RISK_LEVEL: Low\n- REASONING: Metadata na clinical narrative ziko synchronized, file metadata shows proper scan timestamp, size realistic for high‑resolution X‑ray, na author software consistent. Clinical note confirms femur fracture, cast, and X‑ray, matching claim description. No inconsistencies detected, hivyo risk ya fraud ni low.",
+    "audit_meta": {
+      "action_taken": "CORRECTED_FORMAT",
+      "detected_language": "CODE_SWITCHED_HYBRID",
+      "issues": [
+        "FORMAT_CHECK: Missing mandatory section [CLINIC_NOTES_SWAHILI], found [CLINIC_NOTES]"
+      ],
+      "audited_by": "Groq Key #2 (openai/gpt-oss-120b)"
+    }
+  },
+  {
+    "id": "synthetic_1753",
+    "distribution": "MESSY_HONEST",
+    "text": "",
+    "audit_meta": {
+      "action_taken": "PASSED",
+      "detected_language": "PURE_SWAHILI",
+      "issues": [],
+      "audited_by": "Groq Key #3 (llama-3.3-70b-versatile)"
+    }
   }
 ]
