@@ -3,6 +3,7 @@ import json
 import os
 import random
 import signal
+import sys
 import time
 
 from dotenv import load_dotenv
@@ -15,17 +16,37 @@ OUTPUT_FILE = "structured_swahili_english_fraud_dataset.json"
 TEMP_FILE = "structured_swahili_english_fraud_dataset.json.tmp"
 TOTAL_RECORDS_WANTED = 2400
 
+# Global state tracking for graceful shutdown & safe file writes
+dataset = []
 shutdown_requested = False
 
 
-def request_shutdown(signum, frame):
+def safe_save_dataset():
+  """Atomically write current dataset state to disk."""
+  global dataset
+  if dataset:
+    try:
+      with open(TEMP_FILE, "w", encoding="utf-8") as tf:
+        json.dump(dataset, tf, ensure_ascii=False, indent=2)
+      os.replace(TEMP_FILE, OUTPUT_FILE)
+      print(f"\n[SAVE] Successfully saved {len(dataset)} records to {OUTPUT_FILE}.")
+    except Exception as e:
+      print(f"\n[ERROR] Failed to save dataset state: {e}")
+
+
+def handle_shutdown_signal(signum, frame):
+  """Intercept Ctrl+C / SIGTERM, save collected data, and exit cleanly."""
   global shutdown_requested
-  print("\n Graceful shutdown requested. Stopping after current record...")
-  shutdown_requested = True
+  if not shutdown_requested:
+    shutdown_requested = True
+    print("\n[INTERRUPT] Shutdown signal received! Saving progress before exiting...")
+    safe_save_dataset()
+    sys.exit(0)
 
 
-signal.signal(signal.SIGINT, request_shutdown)
-signal.signal(signal.SIGTERM, request_shutdown)
+# Register signal handlers for graceful cancellation
+signal.signal(signal.SIGINT, handle_shutdown_signal)
+signal.signal(signal.SIGTERM, handle_shutdown_signal)
 
 
 # Multi-Provider Client Setup
@@ -42,7 +63,7 @@ def collect_api_clients():
     clients.append({
         "provider": "groq",
         "client": Groq(api_key=key),
-        "model": "openai/gpt-oss-120b",  # or llama-3.3-70b-versatile
+        "model": "openai/gpt-oss-120b",
     })
 
   # 2. Collect Gemini keys (for Gemini Flash models)
@@ -56,7 +77,7 @@ def collect_api_clients():
     clients.append({
         "provider": "gemini",
         "client": genai.Client(api_key=key),
-        "model": "gemini-3.6-flash",
+        "model": "gemini-2.5-flash",
     })
 
   return clients
@@ -239,7 +260,6 @@ LEGIT_SOFTWARE = [
     "PDF_PRINTER_DRIVER",
 ]
 FRAUD_SOFTWARE = ["PHOTO_EDITING_SOFTWARE", "GRAPHICS_DESIGN_SUITE"]
-
 QUADRANTS = ["TP", "TN", "FP", "FN"]
 
 
@@ -382,17 +402,19 @@ Generate ONLY the reasoning string. Do not include titles or prefixes."""
   }
 
 
-# Pipeline Execution
-dataset = []
+# Pipeline Execution - Load Existing File on Startup
 if os.path.exists(OUTPUT_FILE):
   try:
     with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
       dataset = json.load(f)
-  except Exception:
+    print(f"[RESUME] Loaded existing dataset with {len(dataset)} records from {OUTPUT_FILE}.")
+  except Exception as e:
+    print(f"[WARN] Failed to load {OUTPUT_FILE} ({e}). Starting fresh.")
     dataset = []
 
 print(f"Resuming generation at {len(dataset)}/{TOTAL_RECORDS_WANTED}...")
 
+# Generation Loop
 while len(dataset) < TOTAL_RECORDS_WANTED and not shutdown_requested:
   lang = random.choice(["en", "sw"])
   quadrant = random.choice(QUADRANTS)
@@ -402,9 +424,8 @@ while len(dataset) < TOTAL_RECORDS_WANTED and not shutdown_requested:
     sample["id"] = f"claim_{len(dataset)+1:04d}"
     dataset.append(sample)
 
-    with open(TEMP_FILE, "w", encoding="utf-8") as tf:
-      json.dump(dataset, tf, ensure_ascii=False, indent=2)
-    os.replace(TEMP_FILE, OUTPUT_FILE)
+    # Immediately update the JSON file safely
+    safe_save_dataset()
 
     print(f"Generated {len(dataset)}/{TOTAL_RECORDS_WANTED} [{lang.upper()} | {quadrant}]")
     time.sleep(1.0)
@@ -412,4 +433,4 @@ while len(dataset) < TOTAL_RECORDS_WANTED and not shutdown_requested:
     print(f"Error in record generation: {e}")
     time.sleep(2.0)
 
-print(f"Dataset complete! Total records saved: {len(dataset)}")
+print(f"Pipeline finished! Total records saved: {len(dataset)}")
