@@ -1,9 +1,10 @@
 name: Generate A synthetic dataset phase 2
 
 on:
-  workflow_dispatch: # Allows manual trigger
-  # schedule:
-  #   - cron: '0 */2 * * *' # Runs every 2 hours
+  schedule:
+    # Runs every 3 hours
+    - cron: '0 */3 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
 
 jobs:
   build:
@@ -32,14 +33,14 @@ jobs:
           GROQ_API_KEY_2: ${{ secrets.GROQ_API_KEY_2 }}
           GROQ_API_KEY_3: ${{ secrets.GROQ_API_KEY_3 }}
           GROQ_API_KEY_4: ${{ secrets.GROQ_API_KEY_4 }}
-          # GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
-          # GROQ_API_KEY_6: ${{ secrets.GROQ_API_KEY_6 }}
-          # GROQ_API_KEY_7: ${{ secrets.GROQ_API_KEY_7 }}
+          GROQ_API_KEY_5: ${{ secrets.GROQ_API_KEY_5 }}
+          GROQ_API_KEY_6: ${{ secrets.GROQ_API_KEY_6 }}
+          GROQ_API_KEY_7: ${{ secrets.GROQ_API_KEY_7 }}
           GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
-          # GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
-          # GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
         run: python dataset_generator_phase2.py
 
       - name: Commit and Push Dataset
