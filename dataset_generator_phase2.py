@@ -56,7 +56,7 @@ def collect_api_clients():
     clients.append({
         "provider": "gemini",
         "client": genai.Client(api_key=key),
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.6-flash",
     })
 
   return clients
