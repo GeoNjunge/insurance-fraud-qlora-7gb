@@ -1,17 +1,19 @@
+from datetime import datetime, timedelta
 import json
 import os
 import random
 import signal
 import time
-from datetime import datetime, timedelta
+
 from dotenv import load_dotenv
+from google import genai
 from groq import Groq
 
 load_dotenv()
 
 OUTPUT_FILE = "structured_swahili_english_fraud_dataset.json"
 TEMP_FILE = "structured_swahili_english_fraud_dataset.json.tmp"
-TOTAL_RECORDS_WANTED = 2400  # Exactly divisible across 2 languages * 4 quadrants
+TOTAL_RECORDS_WANTED = 2400
 
 shutdown_requested = False
 
@@ -26,47 +28,91 @@ signal.signal(signal.SIGINT, request_shutdown)
 signal.signal(signal.SIGTERM, request_shutdown)
 
 
-def collect_env_keys(prefix="GROQ_API_KEY"):
-  return [
+# Multi-Provider Client Setup
+def collect_api_clients():
+  clients = []
+
+  # 1. Collect Groq keys (for gpt-oss or llama models)
+  groq_keys = [
       v.strip()
       for k, v in sorted(os.environ.items())
-      if k.startswith(prefix) and v.strip()
+      if k.startswith("GROQ_API_KEY") and v.strip()
   ]
+  for key in groq_keys:
+    clients.append({
+        "provider": "groq",
+        "client": Groq(api_key=key),
+        "model": "openai/gpt-oss-120b",  # or llama-3.3-70b-versatile
+    })
+
+  # 2. Collect Gemini keys (for Gemini Flash models)
+  gemini_keys = [
+      v.strip()
+      for k, v in sorted(os.environ.items())
+      if (k.startswith("GEMINI_API_KEY") or k.startswith("GOOGLE_API_KEY"))
+      and v.strip()
+  ]
+  for key in gemini_keys:
+    clients.append({
+        "provider": "gemini",
+        "client": genai.Client(api_key=key),
+        "model": "gemini-2.5-flash",
+    })
+
+  return clients
 
 
-GROQ_KEYS = collect_env_keys()
-if not GROQ_KEYS:
-  raise ValueError("No GROQ_API_KEY environment variables found.")
+API_CLIENTS = collect_api_clients()
+if not API_CLIENTS:
+  raise ValueError("No valid GROQ_API_KEY or GEMINI_API_KEY environment variables found.")
 
-groq_clients = [Groq(api_key=k) for k in GROQ_KEYS]
-current_key_idx = 0
+current_client_idx = 0
 
 
-def get_groq_completion(system_prompt, user_prompt):
-  global current_key_idx
+def get_llm_completion(system_prompt, user_prompt):
+  global current_client_idx
   attempts = 0
-  while attempts < len(groq_clients):
-    client = groq_clients[current_key_idx % len(groq_clients)]
+
+  while attempts < len(API_CLIENTS):
+    client_entry = API_CLIENTS[current_client_idx % len(API_CLIENTS)]
+    provider = client_entry["provider"]
+    client = client_entry["client"]
+    model = client_entry["model"]
+
     try:
-      res = client.chat.completions.create(
-          model="llama-3.3-70b-versatile",
-          messages=[
-              {"role": "system", "content": system_prompt},
-              {"role": "user", "content": user_prompt},
-          ],
-          temperature=0.6,
-      )
-      current_key_idx += 1
-      return res.choices[0].message.content.strip()
+      if provider == "groq":
+        res = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            temperature=0.6,
+        )
+        output_text = res.choices[0].message.content.strip()
+
+      elif provider == "gemini":
+        full_prompt = f"{system_prompt}\n\n{user_prompt}"
+        res = client.models.generate_content(
+            model=model,
+            contents=full_prompt,
+            config={"temperature": 0.6},
+        )
+        output_text = res.text.strip()
+
+      current_client_idx += 1
+      return output_text
+
     except Exception as e:
-      print(f"Key error on index {current_key_idx}: {e}. Rotating...")
-      current_key_idx += 1
+      print(f"API Error on client index {current_client_idx} ({provider}): {e}. Rotating...")
+      current_client_idx += 1
       attempts += 1
       time.sleep(1)
-  raise Exception("All Groq API keys failed.")
+
+  raise Exception("All configured API keys across Groq and Gemini failed.")
 
 
-# Core Niche Medical Templates (English & Swahili)
+# Core Niche Medical Templates
 MEDICAL_NICHES = {
     "Emergency C-Section": {
         "en_legit": (
@@ -194,7 +240,6 @@ LEGIT_SOFTWARE = [
 ]
 FRAUD_SOFTWARE = ["PHOTO_EDITING_SOFTWARE", "GRAPHICS_DESIGN_SUITE"]
 
-# Quadrants: TP, TN, FP, FN
 QUADRANTS = ["TP", "TN", "FP", "FN"]
 
 
@@ -216,9 +261,7 @@ def generate_single_sample(lang, quadrant):
 
   detected_tags = []
 
-  # Determine Anomaly Triggers based on Quadrant
-  if quadrant in ["TP", "FN"]:  # Anomalies exist
-    # Randomly pick 1 to 3 anomalies
+  if quadrant in ["TP", "FN"]:
     possible_anomalies = [
         "GENDER_MISMATCH",
         "DATE_ANOMALY",
@@ -230,7 +273,6 @@ def generate_single_sample(lang, quadrant):
         random.sample(possible_anomalies, k=random.randint(1, 3))
     )
 
-    # 1. Gender Mismatch
     if "GENDER_MISMATCH" in chosen_anomalies:
       if proc_name == "Emergency C-Section":
         gender = "MALE"
@@ -244,29 +286,23 @@ def generate_single_sample(lang, quadrant):
     else:
       gender = random.choice(proc["allowed_genders"])
 
-    # 2. Date Anomaly
     has_date_anom = "DATE_ANOMALY" in chosen_anomalies
     c_date, m_date = generate_dates(has_date_anom)
     if has_date_anom:
       detected_tags.append("DATE_ANOMALY")
 
-    # 3. Software Anomaly
     if "SOFTWARE_ANOMALY" in chosen_anomalies:
       sw = random.choice(FRAUD_SOFTWARE)
       detected_tags.append("SOFTWARE_ANOMALY")
     else:
       sw = random.choice(LEGIT_SOFTWARE)
 
-    # 4. Procedure Mismatch
     if "PROCEDURE_MISMATCH" in chosen_anomalies:
-      notes = (
-          proc["en_fraud"] if lang == "en" else proc["sw_fraud"]
-      )
+      notes = proc["en_fraud"] if lang == "en" else proc["sw_fraud"]
       detected_tags.append("PROCEDURE_MISMATCH")
     else:
       notes = proc["en_legit"] if lang == "en" else proc["sw_legit"]
 
-    # 5. Cost Anomaly
     if "COST_ANOMALY" in chosen_anomalies:
       if "PROCEDURE_MISMATCH" in chosen_anomalies:
         cost_val = random.randint(proc["normal_cost"][0], proc["normal_cost"][1])
@@ -276,12 +312,11 @@ def generate_single_sample(lang, quadrant):
     else:
       cost_val = random.randint(proc["normal_cost"][0], proc["normal_cost"][1])
 
-    # If all tags got removed due to constraints, fallback
     if not detected_tags:
       detected_tags.append("DATE_ANOMALY")
       c_date, m_date = generate_dates(True)
 
-  else:  # TN or FP (Clean input data)
+  else:
     gender = random.choice(proc["allowed_genders"])
     c_date, m_date = generate_dates(False)
     sw = random.choice(LEGIT_SOFTWARE)
@@ -289,7 +324,6 @@ def generate_single_sample(lang, quadrant):
     cost_val = random.randint(proc["normal_cost"][0], proc["normal_cost"][1])
     detected_tags = []
 
-  # Determine Ground Truth Target Verdict
   if quadrant == "TP":
     assigned_risk = "High"
     assigned_tags = sorted(list(set(detected_tags)))
@@ -297,13 +331,12 @@ def generate_single_sample(lang, quadrant):
     assigned_risk = "Low"
     assigned_tags = []
   elif quadrant == "FP":
-    assigned_risk = "High"  # Erroneously flagged High Risk despite clean input
+    assigned_risk = "High"
     assigned_tags = []
   elif quadrant == "FN":
-    assigned_risk = "Low"  # Erroneously passed as Low Risk despite anomalies
+    assigned_risk = "Low"
     assigned_tags = sorted(list(set(detected_tags)))
 
-  # Build Input Text
   if lang == "en":
     instruction_str = "Analyze the claim data and clinical notes above. Identify detected anomalies, provide reasoning, and set the risk level."
   else:
@@ -324,7 +357,6 @@ def generate_single_sample(lang, quadrant):
 [ANALYSIS_INSTRUCTION]
 {instruction_str}"""
 
-  # LLM Call to generate exact REASONING sentence
   sys_prompt = f"You are an expert insurance auditor. Write a concise 2-sentence explanation in {'English' if lang == 'en' else 'Swahili'} justifying the verdict based on the provided data."
   usr_prompt = f"""Language: {'English' if lang == 'en' else 'Swahili'}
 Assigned Risk Level: {assigned_risk}
@@ -334,9 +366,8 @@ Claim Header:
 
 Generate ONLY the reasoning string. Do not include titles or prefixes."""
 
-  reasoning_text = get_groq_completion(sys_prompt, usr_prompt)
+  reasoning_text = get_llm_completion(sys_prompt, usr_prompt)
 
-  # Format Final Output Target
   target_output = f"""[ANALYSIS]
 - DETECTED_ANOMALIES: {json.dumps(assigned_tags)}
 - REASONING: {reasoning_text}
@@ -351,7 +382,7 @@ Generate ONLY the reasoning string. Do not include titles or prefixes."""
   }
 
 
-# Pipeline Runner
+# Pipeline Execution
 dataset = []
 if os.path.exists(OUTPUT_FILE):
   try:
@@ -363,7 +394,6 @@ if os.path.exists(OUTPUT_FILE):
 print(f"Resuming generation at {len(dataset)}/{TOTAL_RECORDS_WANTED}...")
 
 while len(dataset) < TOTAL_RECORDS_WANTED and not shutdown_requested:
-  # Equal balance sampling
   lang = random.choice(["en", "sw"])
   quadrant = random.choice(QUADRANTS)
 
@@ -372,7 +402,6 @@ while len(dataset) < TOTAL_RECORDS_WANTED and not shutdown_requested:
     sample["id"] = f"claim_{len(dataset)+1:04d}"
     dataset.append(sample)
 
-    # Save progress atomically
     with open(TEMP_FILE, "w", encoding="utf-8") as tf:
       json.dump(dataset, tf, ensure_ascii=False, indent=2)
     os.replace(TEMP_FILE, OUTPUT_FILE)
