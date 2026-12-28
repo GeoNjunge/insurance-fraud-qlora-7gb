@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.1.0",
+  "profiler_version": "adtc-profiler 0.1.0",
+  "submission": {
+    "team_id": "fraud-auditors",
+    "domain": "healthcare_medical",
+    "language_scope": [
+      "en",
+      "sw"
+    ],
+    "african_alpha_claim": true,
+    "budget_laptop_claim": true,
+    "submitter": {
+      "name": "George Njunge",
+      "email": "njunge995@gmail.com",
+      "github_handle": "GeoNjunge"
+    },
+    "cross_disciplinary_pairing": {
+      "discipline": "health_insurance",
+      "load_bearing": true,
+      "description": "Bilingual East African health insurance fraud auditing model specialized in clinical claim analysis across high-volume regional medical procedures (Emergency C-Section, Appendectomy, Severe Malaria IV, Prostate Surgery, and Femur Fracture). The system performs joint multi-modal audit reasoning across clinical notes, metadata timelines, authoring software, patient demographic alignment, and standardized KES tariff benchmarks in both English and Swahili."
+    },
+    "test_prompts": [
+      {
+        "prompt_id": "tp_001",
+        "prompt": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- CREATION_DATE: 2026-03-10\n- MODIFICATION_DATE: 2026-03-11\n- AUTHOR_SOFTWARE: HOSPITAL_EMR_SYSTEM\n[CLAIM_DATA]\n- PATIENT_GENDER: FEMALE\n- CLAIMED_DIAGNOSIS: Emergency C-Section\n- REQUESTED_PAYMENT: KES 235,000/=\n[CLINIC_NOTES]\nPatient admitted with obstructed labor and fetal distress. Emergency C-section performed successfully under spinal anesthesia.\n\n[ANALYSIS_INSTRUCTION]\nAnalyze the claim data and clinical notes above. Identify detected anomalies, provide reasoning, and set the risk level."
+      },
+      {
+        "prompt_id": "tp_002",
+        "prompt": "### CLAIM SUBMISSION REPORT\n[METADATA]\n- CREATION_DATE: 2026-05-01\n- MODIFICATION_DATE: 2026-04-20\n- AUTHOR_SOFTWARE: GRAPHICS_DESIGN_SUITE\n[CLAIM_DATA]\n- PATIENT_GENDER: MALE\n- CLAIMED_DIAGNOSIS: Prostate Surgery\n- REQUESTED_PAYMENT: KES 950,000/=\n[CLINIC_NOTES]\nMgonjwa alikuja kwa ushauri wa afya ya ngozi. Hakuna matibabu ya upasuaji yaliyofanyika.\n\n[ANALYSIS_INSTRUCTION]\nTathmini data ya madai na maelezo ya matibabu hapo juu. Bainisha makosa (anomalies), toa maelezo, na uweke kiwango cha hatari (risk level)."
+      }
+    ],
+    "model": {
+      "name": "llama-3.2-3b-instruct.Q4_K_M.gguf",
+      "runtime": "llama.cpp",
+      "quantization": "GGUF Q4_K_M",
+      "parameters_estimate": "3.2B",
+      "packaging": "binary_bundle"
+    }
+  },
+  "environment": {
+    "measured_on": "participant_laptop",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "ram_gb": 12.7,
+    "gpu": "none",
+    "os": "Ubuntu 22.04.5 LTS"
+  },
+  "throughput": {
+    "tokens_per_second_generation": 3.16,
+    "first_token_latency_ms": 65238.15,
+    "prompt_tokens": 512,
+    "generated_tokens": 128
+  },
+  "memory": {
+    "peak_rss_mb": 3449.77,
+    "steady_state_rss_mb": 3339.38,
+    "peak_vms_mb": 3851.81
+  },
+  "accuracy": [
+    {
+      "benchmark": "arc_easy",
+      "dataset_version": "lm-eval-harness",
+      "language": "en",
+      "samples": 50,
+      "score": 0.7,
+      "metric": "acc_norm"
+    }
+  ],
+  "cpu_thermal": {
+    "cpu_percent_p99": 100.0,
+    "core_temp_c_peak": null,
+    "throttled": false
+  },
+  "reproducibility": {
+    "git_commit_sha": "000000000000",
+    "docker_image_digest": "unknown",
+    "random_seed": 42
+  },
+  "model_info": {
+    "params_count": 3212749888,
+    "context_length": 131072,
+    "architecture": "llama",
+    "claimed_params_estimate": "3.2B",
+    "params_match": true
+  }
+}
