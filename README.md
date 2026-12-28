@@ -1,21 +1,3 @@
----
-language:
-- en
-- sw
-license: llama3.2
-library_name: gguf
-pipeline_tag: text-generation
-tags:
-- medical-fraud
-- insurance
-- healthcare
-- llama-3.2
-- swahili
-- quantization
-- edge-ai
-- qlora
----
-
 # Llama 3.2 3B – Bilingual Health Insurance Fraud Auditor (GGUF)
 
 ## About the project
